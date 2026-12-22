@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyLab Antrenman Programı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust-bar">
+  <div class="baslik-satiri">
+    <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+      <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+    </a>
+    <h1>BodyLab</h1>
+  </div>
+
+  <nav class="menu">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="bmi.html">BMI &amp; Yağ oranı</a>
+    <a href="program.html">Antrenman</a>
+  </nav>
+</header>
+
+<section id="programSihirbazi">
+    <div>
+        <label for="antrenmanGun">Haftada kaç gün?</label>
+        <select id="antrenmanGun">
+            <option value="2">2 Gün</option>
+            <option value="3">3 Gün</option>
+            <option value="4">4 Gün</option>
+            <option value="5">5 Gün</option>
+            <option value="6">6 Gün</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="kullaniciCinsiyet">Cinsiyet / Odak</label>
+        <select id="kullaniciCinsiyet">
+            <option value="erkek">Erkek</option>
+            <option value="kadin">Kadın (Alt Vücut Odaklı)</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="antrenmanHedef">Hedefin ne?</label>
+        <select id="antrenmanHedef">
+            <option value="kas_guc">Güçlenip kas inşa etmek</option>
+            <option value="cut_koruma">Güç koruyarak kilo vermek</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="antrenmanStil">Program Stili</label>
+        <select id="antrenmanStil">
+            <option value="ppl">Push Pull Legs</option>
+            <option value="upper_lower">Upper Lower</option>
+            <option value="full_body">Full Body</option>
+            <option value="bro_split">Bro Split</option>
+        </select>
+    </div>
+
+    <p id="stilOneriNotu"></p>
+    <button type="button" id="programOlusturBtn">Programı Oluştur</button>
+</section>
+
+<main id="programEkrani" hidden>
+    <div class="program-aksiyonlar">
+        <button type="button" id="programYazdirBtn">Programı Çıktı al</button>
+        <button type="button" id="programYenileBtn">Seçimleri Değiştir</button>
+    </div>
+    <div id="programCikti"></div>
+</main>
+<script src="program.js"></script>
+
+
+</body>
+</html>

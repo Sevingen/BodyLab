@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI - Makro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.jpg">
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="baslik-satiri">
+            <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+                <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+            </a>
+            <h1>BodyLab</h1>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="bmi.html">BMI &amp; Yağ oranı</a>
+            <a href="program.html">Antrenman</a>
+        </nav>
+    </header>
+
+    <main class="Blog-Alani">
+        <article class="yazi-karti">
+            <span class="etiket">Referans</span>
+            <h2>İdeal Yağ Oranı Kaç Olmalı?</h2>
+            <p>
+                ACE standartlarına ve akademik araştırmalara göre ölçüm sonucunda nerede olduğunu kıyaslayabileceğin tablo:
+            </p>
+
+            <table class="yag-tablosu">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Erkek</th>
+                        <th>Kadın</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Yaşam için esansiyel</td>
+                        <td>%2-5</td>
+                        <td>%10-13</td>
+                    </tr>
+                    <tr>
+                        <td>Sporcu</td>
+                        <td>%6-13</td>
+                        <td>%14-20</td>
+                    </tr>
+                    <tr>
+                        <td>Fit</td>
+                        <td>%14-%17</td>
+                        <td>%21-24</td>
+                    </tr>
+                    <tr>
+                        <td>Ortalama</td>
+                        <td>%18-%24</td>
+                        <td>%25-31</td>
+                    </tr>
+                    <tr>
+                        <td>Çok Yağlı veya obez</td>
+                        <td>%25+</td>
+                        <td>%32+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <form class="yazi-karti">
+            <span class="etiket">Hesaplayıcı</span>
+            <h2>BMI ve Yağ Oranı</h2>
+
+            <label for="cinsiyet">Cinsiyet</label>
+            <select id="cinsiyet">
+                <option value="erkek">Erkek</option>
+                <option value="kadın">Kadın</option>
+            </select>
+
+            <label for="boy">Boy</label>
+            <input id="boy" type="number" placeholder="180">
+
+            <label for="kilo">Kilo</label>
+            <input id="kilo" type="number" placeholder="100">
+
+            <label for="yaş">Yaş</label>
+            <input id="yaş" type="number" placeholder="23">
+
+            <label for="boyun">Boyun Çevresi</label>
+            <input id="boyun" type="number" step="0.1" placeholder="40">
+
+            <label for="bel">Bel Çevresi</label>
+            <input id="bel" type="number" step="0.1" placeholder="80">
+
+            <div id="kalca-alani">
+                <label for="kalca">Kalça Çevresi (cm - Kadınlar için)</label>
+                <input id="kalca" type="number" step="0.1" placeholder="100">
+            </div>
+
+            <label for="aktivite">Aktivite Düzeyi</label>
+            <select id="aktivite">
+                <option value="1.2">Hareketsiz (Masa başı)</option>
+                <option value="1.375">Hafif aktif (Haftada 1-3 gün)</option>
+                <option value="1.55">Orta aktif (Haftada 3-5 gün)</option>
+                <option value="1.725">Çok aktif (Haftada 6-7 gün)</option>
+            </select>
+            <button type="submit">Hesapla</button>
+        </form>
+
+        <div id="sonuc" class="sonuc-kutusu" aria-live="polite">
+            <!-- Hesaplama yapılınca BMI, tahmini yağ oranı ve ACE kategorisi buraya gelecek -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

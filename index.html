@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyLab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.jpg">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="baslik-satiri">
+            <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+                <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+            </a>
+            <h1>BodyLab</h1>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="bmi.html">BMI &amp; Yağ oranı</a>
+            <a href="program.html">Antrenman</a>
+        </nav>
+    </header>
+
+    <div class="curl-kenar curl-sol" aria-hidden="true">
+        <svg viewBox="0 0 180 260" class="curl-fig">
+            <!-- Gövde / omuz (belden aşağısı kırpılır) -->
+            <path class="govde" d="M12 260 C16 175, 42 135, 86 125 C118 118, 134 95, 134 62 C134 34, 112 16, 86 16 C56 16, 34 40, 32 76 L0 95 L0 260 Z" />
+            <!-- Hareket eden ön kol + dumbbell -->
+            <g class="on-kol">
+                <path class="kol" d="M84 128 L142 164 L154 148 L96 112 Z" />
+                <rect class="dumbbell" x="136" y="144" width="38" height="14" rx="5" transform="rotate(28 155 151)" />
+            </g>
+        </svg>
+    </div>
+
+    <div class="curl-kenar curl-sag" aria-hidden="true">
+        <svg viewBox="0 0 180 260" class="curl-fig">
+            <path class="govde" d="M12 260 C16 175, 42 135, 86 125 C118 118, 134 95, 134 62 C134 34, 112 16, 86 16 C56 16, 34 40, 32 76 L0 95 L0 260 Z" />
+            <g class="on-kol">
+                <path class="kol" d="M84 128 L142 164 L154 148 L96 112 Z" />
+                <rect class="dumbbell" x="136" y="144" width="38" height="14" rx="5" transform="rotate(28 155 151)" />
+            </g>
+        </svg>
+    </div>
+
+    <main class="Blog-Alani">
+        <section class="bilgi-alani" aria-label="BodyLab Temel Rehber">
+            <article class="bilgi-karti">
+                <h2>Kalori Açığı Mantığı</h2>
+                <p>
+                    Günlük harcamanın (TDEE/BMR + aktivite) altında kalmak yağ kaybı sağlar.
+                    Çok sert kesintiler performansı ve toparlanmayı düşürür; sürdürülebilir
+                    bir açıkta tartıdaki iniş daha temiz ilerler.
+                </p>
+            </article>
+
+            <article class="bilgi-karti">
+                <h2>Protein Mantığı</h2>
+                <p>
+                    Açık döneminde protein hedefi, kas kütlesini korumak ve tokluğu tutmak
+                    için kritik. Günlük alımı öğünlere bölmek ve antrenman sonrası toparlanmayı
+                    desteklemek pratik sonuç verir.
+                </p>
+            </article>
+
+            <article class="bilgi-karti">
+                <h2>Antrenman ve Toparlanma</h2>
+                <p>
+                    Ağır bileşik hareketlerde formu korumak, yan destek hareketlerinde
+                    eklem konforunu gözetmek ve düzenli uyku almak uzun vadede en büyük farkı
+                    yaratır.
+                </p>
+            </article>
+        </section>
+
+        <section class="aksiyon-kartlari" aria-label="Hızlı Araçlar">
+            <article class="yazi-karti">
+                <span class="etiket">Hesaplayıcı</span>
+                <h2>BMI ve Makro Hesaplayıcı</h2>
+                <p>
+                    Boy, kilo, yaş ve çevre ölçülerine göre temel değerlerini gör;
+                    ardından antrenman sihirbazına geç.
+                </p>
+                <a href="bmi.html" class="kart-link">BMI &amp; Makro Sayfasına git</a>
+            </article>
+
+            <article class="yazi-karti">
+                <span class="etiket">Sihirbaz</span>
+                <h2>Kendi Antrenmanını Planla!</h2>
+                <p>
+                    Hedefine, haftalık gün sayına ve ekipmanına göre bölünmüş
+                    antrenman planını oluştur; set, tekrar ve kas dağılımını tek ekranda gör.
+                </p>
+                <a href="program.html" class="kart-link">Antrenman Sihirbazına git</a>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
