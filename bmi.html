@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BMI - Makro</title>
     <link rel="stylesheet" href="style.css">
+    <script src="site-menu.js" defer></script>
+    <script type="module" src="auth.js?v=20261226b"></script>
     <link rel="icon" href="logo.jpg">
 </head>
 <body>
@@ -16,10 +18,16 @@
             <h1>BodyLab</h1>
         </div>
 
-        <nav class="menu">
+        <button class="hamburger-menu" id="hamburgerMenuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="siteMenu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu site-menu" id="siteMenu" aria-label="Ana navigasyon">
             <a href="index.html">Ana Sayfa</a>
-            <a href="bmi.html">BMI &amp; Yağ oranı</a>
+            <a href="bmi.html">BMI / Yağ Oranı</a>
             <a href="program.html">Antrenman</a>
+            <a href="olcumler.html">Vücut Takibi</a>
+            <a href="beslenme.html">Beslenme Günlüğü</a>
+            <a href="anatomi.html">Antrenman Kütüphanesi</a>
         </nav>
     </header>
 

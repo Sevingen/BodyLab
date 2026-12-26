@@ -1,0 +1,461 @@
+FITNESS-SITE PROJE ANALİZ RAPORU
+Oluşturulma: 24.12.2026 22:22:38
+Proje klasörü: C:\Users\Bilgisayar\Desktop\Fitness-site
+Bulunan kaynak dosyası: 11
+
+Not: Bu rapor yapay zekânın kaynak kodu incelemesidir; otomatik test sonucu değildir.
+
+--- DETERMINİSTİK KOD HARİTASI V2 ÖZETİ ---
+KOD HARITASI V2 RAPORU
+Proje: C:\Users\Bilgisayar\Desktop\Fitness-site
+Taranan dosya: 11 (HTML: 5, JS: 5, CSS: 1)
+
+=== 1. KESIN HATALAR ===
+Yok
+
+=== 2. OLASI DURUMLAR / DINAMIK KONTROLLER ===
+program.js -> 'hareketModalStilleri' HTML'de yok (dinamik uretim veya null-guard olabilir)
+program.js -> 'programEkrani' HTML'de yok (dinamik uretim veya null-guard olabilir)
+program.js -> 'stilOneriNotu' HTML'de yok (dinamik uretim veya null-guard olabilir)
+script.js -> 'yas' HTML'de yok (dinamik uretim veya null-guard olabilir)
+
+=== 3. SAYFA BAGLANTI HARITASI ===
+beslenme.html
+  |-- CSS: style.css
+  |-- JS: besinler.js
+  |-- JS: beslenme.js
+  |-- JS: https://cdn.jsdelivr.net/npm/chart.js (CDN)
+  |-- ID sayisi: 24 | Class sayisi: 18
+bmi.html
+  |-- CSS: style.css
+  |-- CSS: logo.jpg
+  |-- JS: script.js
+  |-- ID sayisi: 10 | Class sayisi: 10
+index.html
+  |-- CSS: style.css
+  |-- CSS: logo.jpg
+  |-- JS: script.js
+  |-- ID sayisi: 0 | Class sayisi: 19
+olcumler.html
+  |-- CSS: style.css
+  |-- JS: olcumler.js
+  |-- JS: https://cdn.jsdelivr.net/npm/chart.js (CDN)
+  |-- ID sayisi: 18 | Class sayisi: 15
+program.html
+  |-- CSS: style.css
+  |-- JS: program.js
+  |-- ID sayisi: 10 | Class sayisi: 9
+
+=== 4. LOCALSTORAGE HARITASI ===
+beslenme.js: bodylabBeslenmeGunlugu
+olcumler.js: bodylabOlcumler
+program.js: bodyLabAktifProgram
+
+=== 5. FONKSIYON HARITASI ===
+[besinler.js]
+[beslenme.js]
+  - besinBilgileriniGoster | cagirir: ['secilenMiktariHesapla'] | DOM: -
+  - gunlukToplamlariGuncelle | cagirir: - | DOM: ['alinanKalori', 'alinanKarbonhidrat', 'alinanProtein', 'alinanYag', 'kalanKalori', 'karbonhidratCubuk', 'proteinCubuk']
+  - modalKapatFonksiyonu | cagirir: ['yemekSec'] | DOM: -
+  - ogunleriGoster | cagirir: ['yiyecekDuzenle'] | DOM: -
+  - porsiyonSecenekleriniOlustur | cagirir: ['secilenMiktariHesapla'] | DOM: -
+  - secilenMiktariHesapla | cagirir: ['modalKapatFonksiyonu'] | DOM: -
+  - verileriKaydet | cagirir: ['porsiyonSecenekleriniOlustur', 'secilenMiktariHesapla'] | DOM: -
+  - yemekSec | cagirir: ['besinBilgileriniGoster', 'porsiyonSecenekleriniOlustur', 'secilenMiktariHesapla'] | DOM: -
+  - yiyecekDuzenle | cagirir: ['besinBilgileriniGoster', 'gunlukToplamlariGuncelle', 'porsiyonSecenekleriniOlustur'] | DOM: -
+  - yiyecekSil | cagirir: ['besinBilgileriniGoster', 'gunlukToplamlariGuncelle', 'ogunleriGoster', 'porsiyonSecenekleriniOlustur', 'verileriKaydet', 'yiyecekDuzenle'] | DOM: -
+[olcumler.js]
+  - grafikOlustur | cagirir: - | DOM: -
+  - grafikleriGuncelle | cagirir: - | DOM: -
+  - listeyiGuncelle | cagirir: ['olcumleriSil'] | DOM: -
+  - olcumleriSil | cagirir: ['grafikOlustur', 'listeyiGuncelle'] | DOM: -
+[program.js]
+  - cinsiyetKuraliAL | cagirir: ['onerilenStilBul', 'stilSecenekleriniGuncelle'] | DOM: -
+  - gunDongusuOlustur | cagirir: - | DOM: -
+  - gunHareketleriniSec | cagirir: ['hareketleriKaristir'] | DOM: -
+  - guncelleKadinProgramSecimi | cagirir: ['kayitliProgramiYukle'] | DOM: -
+  - haftalikHedefSet | cagirir: ['setleriDagit'] | DOM: -
+  - hareketDegistirmeModaliniAc | cagirir: ['modalStiliniEkle'] | DOM: -
+  - hareketleriKaristir | cagirir: ['hedefKuraliAL'] | DOM: -
+  - hedefKuraliAL | cagirir: ['gunDongusuOlustur'] | DOM: -
+  - kayitliProgramiYukle | cagirir: ['guncelleKadinProgramSecimi', 'stilSecenekleriniGuncelle'] | DOM: -
+  - modalAc | cagirir: ['guncelleKadinProgramSecimi', 'hareketDegistirmeModaliniAc', 'kayitliProgramiYukle', 'programiKaydet'] | DOM: -
+  - modalStiliniEkle | cagirir: - | DOM: ['hareketModalStilleri']
+  - onerilenStilBul | cagirir: ['stilSecenekleriniGuncelle'] | DOM: -
+  - programiEkranaBas | cagirir: ['cinsiyetKuraliAL', 'gunDongusuOlustur', 'gunHareketleriniSec', 'hareketleriKaristir', 'hedefKuraliAL'] | DOM: -
+  - programiKaydet | cagirir: ['modalStiliniEkle'] | DOM: ['hareketModalStilleri']
+  - setleriDagit | cagirir: ['haftalikHedefSet'] | DOM: -
+  - stilSecenekleriniGuncelle | cagirir: ['onerilenStilBul'] | DOM: -
+[script.js]
+  - bmrHesapla | cagirir: ['kalcaGorunurlugu'] | DOM: ['bel', 'boy', 'boyun', 'kalca', 'kilo', 'yas', 'yaş']
+  - kalcaGorunurlugu | cagirir: ['bmrHesapla'] | DOM: ['bel', 'boy', 'boyun', 'kalca', 'kilo', 'yas', 'yaş']
+
+
+=================================================================
+DOSYA: besinler.js
+=================================================================
+Bu kod parçası, çeşitli besinlerin kalori, protein, karbonhidrat ve yağ içeriği bilgilerini içeren bir dizi tanımlar. Her besin için bir ad, kalori değeri, besin maddelerinin miktarı ve çeşitli porsiyon seçenekleri bulunmaktadır. Kodun sonunda, `besinler` dizisine `ekBesinler` dizisinden elemanlar eklenmektedir.
+
+**Görevi:**
+- Besinlerin kalori ve besin maddeleri bilgilerini içeren bir dizi oluşturur.
+- `ekBesinler` dizisindeki elemanları `besinler` dizisine ekler.
+
+**Önemli Fonksiyonlar/Değişkenler:**
+- `besinler`: Besin bilgilerini içeren ana dizi.
+- `ekBesinler`: Eklenmek istenen besinlerin dizisi.
+- `push`: Diziye yeni eleman eklemek için kullanılan fonksiyon.
+
+**Diğer Dosyalarla Olası Bağlantılar:**
+- Bu dosya, besin bilgilerini depolayan bir veritabanı veya API ile iletişim kurabilir.
+- Diğer modüller veya dosyalar, bu besin bilgilerini kullanarak kullanıcıya sunabilir veya hesaplamalar yapabilir.
+
+**Tespit Edilebilen Somut Sorunlar:**
+- Kod parçası tek başına bir işlevi yerine getiremiyor, `ekBesinler` dizisinin tanımlanıp doldurulup doldurulmadığına bağlıdır.
+- Besin bilgilerinin doğru ve güncel olup olmadığı kontrol edilmemiş olabilir.
+
+**Not:**
+- Kod parçası tek başına kesin karar vermeye yetmiyor, `ekBesinler` dizisinin tanımlanıp doldurulup doldurulmadığına bağlıdır.
+
+
+=================================================================
+DOSYA: beslenme.html
+=================================================================
+Bu HTML dosyası, "BodyLab" adlı bir web uygulamasının beslenme günlük sayfasını temsil eder. Sayfa, kullanıcının günlük beslenme bilgilerini takip etmesine yardımcı olan bir arayüze sahiptir. İşte bu sayfanın temel özellikleri ve bağlantıları:
+
+### Görevi:
+- Kullanıcıların günlük beslenme bilgilerini takip etmesini sağlar.
+- Kullanıcılar yiyecekler ekleyebilir, kalori ve makro-nutrient (protein, karbonhidrat, yağ) bilgilerini görebilir.
+
+### Önemli Fonksiyonlar/Değişkenler:
+- **Yiyecek Ekleme Penceresi**: Kullanıcılar yeni yiyecekler eklemek için kullanılır.
+- **Kalori ve Makro-nutrient Takip**: Günlük alınan kalori ve makro-nutrient miktarlarını gösterir.
+- **Öğünler**: Kahvaltı, öğle yemeği, akşam yemeği ve ara öğünler için ayrı bölümler bulunmaktadır.
+
+### Diğer Dosyalarla Olası Bağlantılar:
+- **style.css**: Sayfanın stilini tanımlar.
+- **besinler.js**: Yiyeceklerle ilgili verileri ve işlevleri içerir.
+- **beslenme.js**: Beslenme günlük sayfasındaki interaktif işlevleri (örneğin, yiyecek ekleme, kalori hesaplama) içerir.
+- **Chart.js**: Grafikler için kullanılır (örneğin, kalori ve makro-nutrient dağılımı).
+
+### Tespit Edilebilen Somut Sorunlar:
+- **Grafiklerin Görünümü**: `Chart.js` kullanılarak grafikler oluşturuluyor, ancak kodda grafiklerin nasıl oluşturulduğunu veya hangi verilere dayandığını belirtilmemiş.
+- **Yiyecek Arama Sonuçları**: `yemekAramaSonuclari` div'i, kullanıcının arama yapması durumunda sonuçları göstermek için kullanılır, ancak kodda bu sonuçların nasıl işlendiği veya gösterildiği belirtilmemiş.
+- **Kalori ve Makro-nutrient Hesaplama**: `alinanKalori`, `alinanProtein`, `alinanKarbonhidrat`, `alinanYag` gibi id'ler, kullanıcının yiyeceklerini eklediği zaman güncellenmelidir, ancak bu güncelleme işleminin nasıl yapıldığı belirtilmemiş.
+
+### Geliştirme Önerileri:
+- **Grafiklerin Görünümü**: `Chart.js` kullanılarak grafikler oluşturuluyor, ancak kodda grafiklerin nasıl oluşturulduğunu veya hangi verilere dayandığını belirtilmemiş. Bu, grafiklerin doğru bir şekilde oluşturulmasını ve kullanıcı dostu bir şekilde gösterilmesini sağlayacaktır.
+- **Yiyecek Arama Sonuçları**: `yemekAramaSonuclari` div'i, kullanıcının arama yapması durumunda sonuçları göstermek için kullanılır, ancak kodda bu sonuçların nasıl işlendiği veya gösterildiği belirtilmemiş. Bu, arama sonuçlarının kullanıcıya doğru bir şekilde gösterilmesini sağlayacaktır.
+- **Kalori ve Makro-nutrient Hesaplama**: `alinanKalori`, `alinanProtein`, `alinanKarbonhidrat`, `alinanYag` gibi id'ler, kullanıcının yiyeceklerini eklediği zaman güncellenmelidir, ancak bu güncelleme işleminin nasıl yapıldığı belirtilmemiş. Bu, kalori ve makro-nutrient miktarlarının doğru bir şekilde hesaplanmasını ve kullanıcıya gösterilmesini sağlayacaktır.
+
+Bu dosyanın tamamı görülmediği için, belirtilen bağlantılar ve geliştirme önerileri kesin olmayabilir. Ancak, bu bilgiler sayfanın temel işlevselliğini anlamak ve geliştirme için yeterlidir.
+
+
+=================================================================
+DOSYA: beslenme.js
+=================================================================
+Bu rapor, `beslenme.js` dosyasının farklı parçalarından alınmış notları birleştirir ve kodun işlevselliğini, bağlantıları ve geliştirme önerilerini sunar. 
+
+### Önemli Fonksiyonlar ve Değişkenler
+
+- `porsiyonSecenekleriniOlustur(besin)`: Seçilen yemek için porsiyon seçeneklerini oluşturur.
+- `secilenMiktariHesapla()`: Kullanıcının seçtiği porsiyon miktarını hesaplar.
+- `yemekSec(besin)`: Kullanıcının seçtiği yemekle ilgili bilgileri gösterir.
+- `besinBilgileriniGoster()`: Seçili yemekin besin değerlerini hesaplar ve gösterir.
+- `verileriKaydet()`: Günlük beslenme verilerini yerel depolamaya kaydeder.
+- `ogunleriGoster()`: Öğünleri ekrana yazdırır.
+- `yiyecekSil(ogun, id)`: Belirli bir yiyeceği siler.
+- `yiyecekDuzenle(ogun, id)`: Belirli bir yiyeceği düzenler.
+- `gunlukToplamlariGuncelle()`: Günlük toplam kalori ve makro bilgilerini günceller.
+- `seciliYemek`, `seciliOgun`, `bugununKayitlari`, `duzenlenenYiyecek`: Önemli değişkenler.
+- `toplam`: Besinlerin toplam miktarlarını içeren bir nesne.
+
+### Olası Bağlantılar
+
+- `besinler`: Yemeklerin listesi, belki başka bir dosyadan alınır.
+- `bodylabBeslenmeGunlugu`: Günlük beslenme verilerini tutan yerel depolama anahtarı.
+- HTML elementleriyle etkileşim kurar: `porsiyonTuru`, `porsiyonMiktari`, `oguneEkleBtn`, `yemekModal`, `yemekArama`, `aramaSonuclari`, `seciliYemekAdi`, `yemekDetay`, `alinanKarbonhidrat`, `alinanYag`, `proteinCubuk`, `karbonhidratCubuk`, `yagCubuk`.
+
+### Somut Sorunlar ve Geliştirme Önerileri
+
+1. **`besinler` Değişkeni**: Kodda bulunmamaktadır. Bu, kodun çalışabilmesi için gerekli bir tanımlama olmalıdır.
+2. **`besinBilgileriniGoster()` Fonksiyonu**: Karbonhidrat ve yağ değerlerinin hesaplanmaması nedeniyle eksik bilgiler sunar. Tamamlanması gerekmektedir.
+3. **`seciliYemek` ve `seciliOgun` Değişkenleri**: Tanımlanması ve kullanımı kontrol edilmeli, null veya tanımsız olmaması gerekiyor.
+4. **`bugununKayitlari` Nesnesi**: Doğru şekilde tanımlanıp güncellenmesi gerekiyor.
+5. **`verileriKaydet()` Fonksiyonu**: Tanımlanıp çağrılması kontrol edilmeli.
+6. **`ogunleriGoster()` ve `gunlukToplamlariGuncelle()` Fonksiyonları**: Tanımları eksik, tamamlanması gerekmektedir.
+7. **`toplam` Nesnesi**: Tanımlandığı ve güncellendiği bilinmiyor, belirlenmesi gerekiyor.
+8. **Çubuk Grafiklerin Maksimum Genişliği**: 100% olarak sınırlanmış, tasarım açısından uygunluğunu kontrol etmek gerekir.
+
+### Kesin Olmayan Bağlantılar
+
+- `besinler` değişkeninin tanımlanması veya içeriği başka bir yerde olabilir.
+- `bodylabBeslenmeGunlugu` yerel depolama anahtarı, diğer dosyalarla bağlantılı olabilir.
+
+### Notlar
+
+- Kod parçaları tek başına kesin karar vermeye yetmiyor, diğer dosyaların ve uygulamanın genel yapısına bağlı olarak bazı değişiklikler gerekebilir.
+- Tamamlanmamış veya başka bir yerde tanımlanmış olabilecek önemli değişkenler ve fonksiyonlar bulunmaktadır.
+- Diğer dosyaların ve kodun tamamının incelenmesi gerekmektedir.
+
+Bu rapor, `beslenme.js` dosyasının işlevselliğini ve geliştirme ihtiyaçlarını netleştirmektedir.
+
+
+=================================================================
+DOSYA: bmi.html
+=================================================================
+Bu HTML dosyası, bir web sayfasını oluşturur ve kullanıcıların BMI (Vücut Kitle Endeksi) ve yağ oranını hesaplamalarına olanak tanır. Sayfa, bir başlık barı, bir makale ve bir hesaplama formu içerir. Kullanıcıların cinsiyet, boy, kilo, yaş, boyun çevresi, bel çevresi, kalça çevresi ve aktivite düzeyini girmesini sağlar. Hesaplama sonucunu gösterir.
+
+Bu dosya, `script.js` dosyası ile entegre çalışarak hesaplama işlemlerini gerçekleştirir. `#sonuc` div'i hesaplama sonuçlarını gösterir. `style.css` dosyası sayfanın stilini tanımlar ve `logo.jpg` dosyası sayfanın logosunu içerir.
+
+Tespit edilebilen somut sorunlar şunlardır:
+- `script.js` dosyasının varlığını ve işlevselliğini kontrol etmek gerekir.
+- Hesaplama formunun `type="submit"` butonunun işlevselliğini doğrulamak gerekir.
+- `#sonuc` div'inin doğru bir şekilde hesaplama sonuçlarını gösterip göstermediğini kontrol etmek gerekir.
+
+Bu parça tek başına kesin bir karar vermek için yeterli bilgi sağlamıyor. `script.js` dosyasının içeriği ve işlevselliği hakkında daha fazla bilgi gerekmektedir.
+
+
+=================================================================
+DOSYA: index.html
+=================================================================
+Bu HTML dosyası, bir web sitesinin ana sayfasını temsil ediyor. Görevi, kullanıcıya BodyLab platformunun temel özelliklerini ve hizmetlerini sunmak. Önemli fonksiyonlar ve değişkenler:
+
+1. **Header**: Site başlığı ve logo, navigasyon menüsü içeriyor.
+2. **SVG Elementleri**: Sağ ve sol kenarlarda gövde ve ön kol simgeleri bulunuyor.
+3. **Main Section**: Bilgi kartları ve aksiyon kartları ile kullanıcıya bilgi ve hizmetler sunuyor.
+
+Bağlantılar:
+- **style.css**: CSS dosyası, sayfanın stilini yönetiyor.
+- **script.js**: JavaScript dosyası, sayfanın dinamik özelliklerini sağlıyor.
+- **logo.jpg**: Site logosu.
+- **bmi.html, program.html, olcumler.html, beslenme.html**: Navigasyon menüsündeki diğer sayfalara bağlantılar.
+
+Tespit edilebilen sorunlar:
+- **SVG Path**: SVG elementlerindeki path verileri, görsel olarak doğru görünmeyebilir.
+- **Aksiyon Kartları**: "Gelişim Takibi" ve "Beslenme Takibi" kartlarının etiketleri "Gelişim Takibi" olarak aynı, bu nedenle kullanıcı karışıklığa düşebilir.
+
+Bu parçanın tek başına kesin karar vermeye yetmiyor, ancak genel olarak işlevsellik ve kullanıcı deneyimi açısından sorunlar görünmüyor.
+
+---
+
+Bu dosyanın tamamı gözlemlenmediği için, belirli bölümler hakkında kesin bilgi sahibi olmayabiliriz. Ancak, mevcut parçalar temel işlevsellik ve kullanıcı deneyimi açısından sorunlar içermediğini söyleyebiliriz.
+
+Geliştirme önerileri:
+- SVG path verilerinin doğru ve görsel olarak doğru görünmesini sağlamak için, SVG dosyalarını inceleyin ve gerekirse düzenleyin.
+- Aksiyon kartlarının etiketlerinin farklı ve açıklayıcı olması için, "Gelişim Takibi" ve "Beslenme Takibi" kartlarının etiketlerini gözden geçirin ve gerekirse değiştirin.
+
+
+=================================================================
+DOSYA: olcumler.html
+=================================================================
+Bu HTML dosyası, bir vücut takip uygulamasının ana sayfasını temsil ediyor. Uygulamanın temel görevi, kullanıcıların vücut ölçümlerini girmesini, bu ölçümleri grafiklerde görselleştirmesini ve geçmiş ölçümlerini görüntülemesini sağlamaktır.
+
+### Önemli Fonksiyonlar/Değişkenler:
+- `olcumForm`: Ölçüm girişi formu.
+- `olcumTarihi`, `kilo`, `bel`, `gogus`, `sagKol`, `solKol`, `sagBacak`, `solBacak`, `kalca`, `yagOrani`: Formdaki giriş alanları.
+- `olcum-kaydet-btn`: Ölçüm kaydetme butonu.
+- `kiloGrafigi`, `belGrafigi`, `yagGrafigi`, `kolGrafigi`, `bacakGrafigi`, `govdeGrafigi`: Grafiklerin çizileceği `<canvas>` elementleri.
+- `olcumListesi`: Ölçüm geçmişinin görüntüleneceği alan.
+
+### Diğer Dosyalarla Olası Bağlantılar:
+- `style.css`: Stil dosyası, sayfanın görünümünü yönetir.
+- `olcumler.js`: JavaScript dosyası, form işleme, grafik çizimi ve geçmiş listeleme işlevlerini içerir.
+- `logo.jpg`: Logo resmi.
+
+### Tespit Edilebilen Somut Sorunlar:
+- `olcumler.js` dosyası `defer` ile yükleniyor, bu nedenle sayfa yüklenirken bu dosya çalıştırılmamış olabilir. Bu, form işleme ve grafik çizimi işlevlerini etkileyebilir.
+- Grafiklerin çizilmesi için `Chart.js` kütüphanesi kullanılıyor, ancak bu kütüphane sayfada doğrudan yüklenmiyor. Bu, grafiklerin görünmemesi veya hatalı çizilmesine neden olabilir.
+
+Bu parçanın tek başına kesin karar vermeye yetmiyor, çünkü `olcumler.js` dosyasının içeriği ve `Chart.js` kütüphanesinin doğru yüklenmesi hakkında bilgi verilmedi.
+
+### Geliştirme Önerileri:
+- `olcumler.js` dosyasının `defer` ile yüklenmesi, sayfa yüklenirken işlevlerin çalışmasını engelleyebilir. Bu sorunu çözmek için, `olcumler.js` dosyasını sayfa yüklenmeden önce yüklemek veya sayfa yüklendikten sonra manuel olarak çalıştırmak önerilir.
+- `Chart.js` kütüphanesinin sayfada yüklenmemesi, grafiklerin düzgün bir şekilde çizilmesini engelleyebilir. Bu sorunu çözmek için, `Chart.js` kütüphanesinin sayfa yüklenmeden önce yüklenmesi veya sayfa yüklendikten sonra manuel olarak yüklenmesi önerilir.
+
+Bu dosyanın tamamı görülmemiştir, bu nedenle bazı detaylar eksik olabilir. Ancak, bu bilgiler doğrudan dosyadan alınmıştır ve sorunların ve geliştirme önerilerinin belirtilmesi yapılmıştır.
+
+
+=================================================================
+DOSYA: olcumler.js
+=================================================================
+Bu rapor, "olcumler.js" dosyasının farklı parçalarından elde edilen bilgileri birleştirir ve kodun işlevselliğini ve potansiyel geliştirme alanlarını analiz eder.
+
+### Dosya Analizi
+
+#### Ölçüm Formu ve Sonuçları Yönetimi
+Bu kod parçası, bir ölçüm formu ve sonuçlarını yöneten bir JavaScript uygulamasını içerir. Kullanıcılar kilo, boy ve diğer vücut ölçümlerini girmektedir. Ölçüm sonuçları, yerel depolama (localStorage) kullanılarak kalıcı hale getirilir ve bir liste olarak gösterilir. Her ölçüm kaydı, bir silme düğmesine sahiptir.
+
+**Kodun Önemli Fonksiyonları ve Değişkenleri:**
+- `olcumForm`: Ölçüm formu elementi.
+- `olcumListesi`: Ölçüm sonuçlarını listeleme elementi.
+- `alanlar`: Ölçüm alanlarının tanımları.
+- `olcumler`: Kayıtlı ölçüm sonuçlarını tutan dizi.
+- `listeyiGuncelle()`: Ölçüm listesini güncelleme fonksiyonu.
+- `olcumleriSil(id)`: Belirli bir ölçüm kaydını silme fonksiyonu.
+- `grafikOlustur(canvasId, baslik, alanlar, birim)`: Grafik oluşturmak için kullanılan fonksiyon.
+- `grafikleriGuncelle()`: Grafikleri güncelleme fonksiyonu.
+
+#### Grafiklerin Güncellenmesi
+Bu kod parçası, bir veri kümesini kullanarak grafikleri güncelleme işlevini gerçekleştirir. `grafikleriGuncelle` fonksiyonu, veri kümesinin etiketlerini ve alanlarını kullanarak `siraliOlcumler` dizisindeki ölçümleri filtreler ve grafik verilerini günceller. `dataset.label` kullanılarak etiketler eşleştirilir ve `alan` değişkeni kullanılarak ölçümler filtrelenir. `grafik.update()` çağrısıyla grafik güncellenir.
+
+**Kodun Önemli Fonksiyonları ve Değişkenleri:**
+- `grafikleriGuncelle`: Ana işlev, grafikleri güncelleme işlemini gerçekleştirir.
+- `dataset`: Veri kümesi nesnesi, etiket ve veri alanlarını içerir.
+- `siraliOlcumler`: Ölçüm verilerini içeren dizi.
+- `alan`: Ölçüm alanını belirleyen değişken.
+
+### Kesin Olmayan Bağlantıları Kesinleştirilmiş Hali
+
+1. **Grafik Kütüphanesi Entegrasyonu:** Kod, bir grafik kütüphanesiyle (örneğin, Chart.js) entegre çalışabilir.
+2. **Veri Kaynağı:** `siraliOlcumler` dizisi, başka bir dosyadan veya API'den alınabilir.
+
+### Gerçek Hata ve Geliştirme Önerileri
+
+#### Gerçek Hata
+- `dataset.label` ve `alan` değişkenlerinin doğru şekilde tanımlanıp atanması gerekmektedir.
+- `grafik.update()` fonksiyonunun grafik kütüphanesinde tanımlı olduğundan emin olunması gerekmektedir.
+
+#### Geliştirme Önerileri
+- `siraliOlcumler` dizisinin yapısı ve içeriği hakkında daha fazla bilgi sahibi olunması gerekmektedir.
+- `grafik` nesnesinin ve `update` fonksiyonunun tam implementasyonu hakkında daha fazla bilgi sahibi olunması gerekmektedir.
+
+### Dosyanın Bütününün Görülmediği Yerlerde Belirtimi
+
+Kod parçaları arasında bazı bilgiler eksik veya tam olarak açıklandığından emin olunması gerekmektedir. Özellikle, `grafikleriGuncelle()` fonksiyonunun ve `alan` nesnesinin tamamı hakkında daha fazla bilgi sahibi olunması gerekmektedir.
+
+Bu rapor, "olcumler.js" dosyasının işlevselliğini ve geliştirme potansiyelini anlamak için gereken temel bilgileri sağlar. Daha fazla detay ve tam implementasyonlar için ek kod veya açıklama gerekebilir.
+
+
+=================================================================
+DOSYA: program.html
+=================================================================
+Bu HTML dosyası, bir antrenman programı oluşturma formu içerir. Form, antrenman gün sayısı, hedef, stil, cinsiyet ve ekipman seçenekleri sunar. Kadınlar için özel bir program seçimi bölümü de bulunmaktadır. Formun işlevselliği için "program.js" dosyasına başvurulmaktadır.
+
+Önemli fonksiyonlar ve değişkenler:
+- Form elemanları: antrenmanGun, antrenmanHedef, antrenmanStil, kullaniciCinsiyet, antrenmanEkipman, kadinProgram
+- Buton: programOlusturBtn
+- Çıktı bölümü: programCikti
+
+Bağlantılar:
+- CSS dosyası: style.css
+- JavaScript dosyası: program.js
+
+Tespit edilebilen sorunlar:
+- Kadınlar için özel program seçimi bölümü varsayılan olarak gizlidir (style="display: none;"). Bu, kullanıcı cinsiyeti seçiminde Kadın seçilmesi durumunda gösterilmelidir.
+- Formun submit davranışını engelleyen bir event listener eksik olabilir. "Program Oluştur" butonunun tıklanması durumunda formun gönderilmesi veya JavaScript ile işlenmesi için bir işleyici eklenmelidir.
+
+Bu parçanın tek başına kesin karar vermeye yetmiyorsa, "program.js" dosyasındaki işlevsellik ve formun nasıl işlendiği hakkında daha fazla bilgi gereklidir.
+
+
+=================================================================
+DOSYA: program.js
+=================================================================
+Bu kod parçası, bir JavaScript dosyasının bir bölümünü temsil ediyor. Ancak, verilen kod parçası tam olarak bir fonksiyonun veya metodun içeriğini değil, bir parametre listesini veya bir callback fonksiyonunun içeriğini gösteriyor. Bu nedenle, bu parçanın tamamını veya tam işlevini anlamak için daha fazla bağlam veya kod gerekiyor.
+
+Kod parçası, bir `--curl-progress` parametresiyle birlikte bir değeri (örneğin, `pingPong.toFixed(3)`) ile birlikte bir işlem gerçekleştirmek için kullanılıyor. Bu, büyük olasılıkla bir komut satırı argümanı veya bir API çağrısıyla ilgili bir işlem olabilir.
+
+Ancak, bu parçanın tam işlevini, hangi fonksiyonun veya metodun içinde kullanıldığına, hangi dosyaların bu parçayla etkileşim kurduğu veya hangi değişkenlerin `pingPong` değişkenine bağlı olduğuna bağlıdır. Bu nedenle, bu parçanın tamamını veya tam işlevini anlamak için daha fazla bağlam veya kod gerekiyor.
+
+
+=================================================================
+DOSYA: script.js
+=================================================================
+Bu JavaScript kodu, bir formu işleyen ve çeşitli vücut ölçülerini ve aktivite düzeyini kullanarak BMI, yağ oranı, BMR ve günlük kalori ihtiyacını hesaplayan bir uygulama için yazılmıştır. Kodun temel işlevleri ve önemli noktaları şunlardır:
+
+1. **Form Seçimi**: Kod, formu seçmek için `document.querySelector("form.yazi-karti")` veya `document.querySelector("form")` kullanır. Bu, formun doğru şekilde seçilip seçilmediğini kontrol etmek önemlidir.
+
+2. **Cinsiyet Seçimi**: `cinsiyetSec` değişkeni, cinsiyet seçimi için farklı yöntemlerle ele alınır. Bu, cinsiyet seçimi doğru şekilde yapıldığını ve `kalcaGorunurlugu` fonksiyonunun çalışmasını sağlar.
+
+3. **Kalça Alanı Görünürlüğü**: `kalcaGorunurlugu` fonksiyonu, cinsiyet seçimi "kadın" olduğunda kalça alanını gösterir, aksi halde gizler.
+
+4. **BMR Hesaplama**: `bmrHesapla` fonksiyonu, BMR değerini hesaplar. Cinsiyete göre farklı formüller kullanır.
+
+5. **Form Gönderimi**: Form gönderilirken, gerekli tüm bilgilerin doğru şekilde girilip girilmediğini kontrol eder. Eğer eksik veya geçersiz bir bilgi girilmişse, kullanıcıya uygun bir hata mesajı gösterir.
+
+6. **Hesaplamalar**: BMI, yağ oranı, BMR ve aktiviteye göre günlük kalori ihtiyacını hesaplar ve sonuçları `sonucKutusu` elementinde gösterir.
+
+7. **Aktivite Seçimi**: `aktiviteSec` değişkeni, aktivite düzeyini seçmek için kullanılır. Bu, TDEE (Toplam Günlük Enerji Harcaması) hesaplamasında kullanılır.
+
+Kodun diğer dosyalarla olan bağlantıları hakkında bilgi vermek için daha fazla bilgi gereklidir. Ancak, kodun kendisi tek başına çalışabilen ve belirli işlevleri yerine getiren bir parçasıdır.
+
+
+=================================================================
+DOSYA: style.css
+=================================================================
+Bu CSS dosyası, bir web sitesinin görünümünü ve davranışını yönetir. Ana görevleri şunlardır:
+
+1. Yazdırma/çıktı alma özelliğini düzeltir.
+2. BMI sayfası başlık hizalamasını ayarlar.
+3. Mobil menü ve logo hizalamasını sağlar.
+4. Genel stil ve renk tanımlarını içerir.
+5. Ana içerik ve kartların görünümünü belirler.
+6. `.kart-link` sınıfı, bir kartın linkini stillendirir.
+7. `.yazi-karti` sınıfı, bir formu ve etiketlerini düzenler.
+8. `.yag-tablosu` sınıfı, bir tabloyu stillendirir.
+9. `.sonuc-kutusu` sınıfı, bir sonuç kutusunu tanımlar.
+10. `#programSihirbazi`, `.sihirbaz-panel`, ve `.program-form` sınıfları, antrenman sihirbazı panelini ve formunu düzenler.
+11. `#programEkrani` ve `.program-grid` sınıfları, program çıktısını ve gün kartlarını düzenler.
+12. `#curlBg` ve `.curl-svg` sınıfları, bir scroll animasyonu için kullanılır.
+13. `.curl-sol`, `.curl-sag`: Soldan ve sağdan kayan eğrileri oluşturur.
+14. `.curl-fig`: Eğrilerin boyutunu ve konumunu ayarlar.
+15. `.govde`, `.kol`: Antrenman figürlerinin dolgusu ve konturlarını tanımlar.
+16. `.dumbbell`: Halterin görünümünü ayarlar.
+17. `.on-kol`: Kolun dönüş açısını ve orijinini belirler.
+18. `@keyframes curl-scroll`: Kolun dönme animasyonunu tanımlar.
+19. `@supports (animation-timeline: scroll())`: Tarayıcı destekleniyorsa, animasyonu kaydırma ile senkronize eder.
+20. Medya sorguları: Mobil ve tablet ekranlarda tasarımları uyarlar.
+21. `.aksiyon-kartlari`: Eylem kartlarının düzenini ve görünümünü ayarlar.
+22. `#programOlusturBtn`, `#programYazdirBtn`, `#programYenileBtn`: Antrenman programı oluştur, yazdır ve yenileme butonlarının stillerini tanımlar.
+23. Geçiş efektleri: `.menu a:hover` ve `.olcum-kaydet-btn:hover` gibi hover efektleri için `transition` ve `transform` kullanılır.
+24. Mobil uyumluluk: `@media` sorguları ile mobil cihazlarda menü ve form düzeni ayarlanır.
+25. Buton stilleri: `.hareket-degistir-btn` ve `.olcum-kaydet-btn` gibi butonlar için stil tanımları yapar.
+26. Form ve liste stilleri: `.olcum-form-karti`, `.olcum-gecmisi`, `.olcum-kaydi` gibi form ve liste alanları için stil tanımları.
+27. Grafik stilleri: `.grafik-karti` ve `.grafik-karti canvas` gibi grafik alanları için stil tanımları.
+28. `.beslenme-baslik`: Beslenme başlığı için stil tanımları.
+29. `.gunluk-ozet`: Günlük özet kartları için grid düzeni ve stil ayarları.
+30. `.kalori-karti`, `.makro-karti`, `.ogun-karti`: Kalori, makro ve öğün kartları için ortak stil ayarları.
+31. `.yemek-ekle-btn`: Yemek ekleme butonu için stil tanımları.
+32. `.yemek-modal`: Yemek ekleme modali için stil ayarları.
+
+Önemli fonksiyonlar ve değişkenler:
+
+- `@media print` kuralı: Yazdırma sırasında kullanılan stilleri tanımlar.
+- `.yag-tablosu th`: BMI tablosu başlıklarının hizalamasını ayarlar.
+- `.baslik-satiri`: Başlık satırının düzenini ve boşluklarını belirler.
+- `.logo-img`: Logo resminin maksimum genişliğini ve yüksekliğini ayarlar.
+- `:root`: Renk değişkenlerini tanımlar.
+- `*`: Tüm elementler için `box-sizing: border-box` uygular.
+- `html, body`: Sayfanın genel görünümünü ve arka planını ayarlar.
+- `display: inline-flex` ve `flex-direction: column` kullanımı, düzenlemeyi kolaylaştırır.
+- `rgba` renk kodları, şeffaflık ekler.
+- `animation-timeline: scroll()` ve `@keyframes curlLift`, scroll ile bağlantılı bir animasyon oluşturur.
+- `transition`: Animasyon efektleri için kullanılır.
+- `transform`: Öğelerin fiziksel pozisyonunu değiştirir.
+- `@media`: Mobil uyumluluğu sağlar.
+- `rgba`: Şeffaflık ve renk kodlaması için kullanılır.
+
+Diğer dosyalarla olası bağlantılar:
+
+- HTML dosyası: CSS sınıfları ve ID'leri ile etkileşim kurar.
+- JavaScript dosyası: Dinamik olarak stil değişiklikleri yapabilir.
+- CSS değişkenleri (`--accent`, `--muted`, `--text`, `--panel`, `--accent-dark`) kullanılarak, diğer dosyalardaki stil tanımları ile uyumlu olabilir.
+- `#curlBg` ve `.curl-svg` sınıfları, bir SVG dosyası ile bağlantılı olabilir.
+
+Tespit edilebilen somut sorunlar:
+
+- `@media (max-width: 768px)` kuralları eksik, bu nedenle mobil görünüm için stil tanımları eksik.
+- `.kart-link` sınıfı tanımlanmamış, bu nedenle kullanıldığında hata verebilir.
+- `.hareket-degistir-btn` sınıfı iki kez tanımlanmış, ikinci tanımlama ilkini geçersiz kılar.
+- `.grafik-karti canvas` için `!important` kullanımı, potansiyel olarak CSS specificity sorunlarına neden olabilir.
+- `.yemek-modal` ve `.yemek-modal-icerik` arasındaki `justify-content: center;` ve `align-items: center;` özellikleri, içerik yüksekliği sınırlı olduğunda modali ortalamak için uygun olmayabilir.
+- `.yemek-sonuc` ve `#yemekDetay` arasındaki bağlantı, JavaScript koduyla sağlanmalıdır.
+- `animation-timeline: scroll()` desteklenmeyen tarayıcılarda animasyon çalışmayabilir.
+- `clamp()` fonksiyonu, eski tarayıcılarda desteklenmeyebilir.
+
+Bu parça tek başına kesin karar vermeye yetmiyor, ancak genel stil ve düzen için temel bir yapı sağlar. Diğer dosyaların ve uygulamanın genel yapısına bağlıdır. Bu parçanın tek başına bir tamamen işlevsel tasarım oluşturamayacağını belirtmek gerekir. Diğer dosyaların ve HTML yapısının bu parçayla uyumlu olduğundan emin olmak için daha fazla bağlam gereklidir.
+
+
+#################################################################
+GENEL PROJE DEĞERLENDİRMESİ
+#################################################################
+Bu özet, verilen kod parçalarının işlevlerini ve bağlantılarını özetler. Ancak, kodun tam işlevini ve tamamını anlamak için daha fazla bağlam veya kod gerekiyor. Özellikle JavaScript kodları ve CSS stilleri, birlikte çalışarak bir web uygulamasının görünümünü ve işlevselliğini yönetirler. Bu nedenle, bu parçaların tamamını veya tam işlevini anlamak için daha fazla bağlam veya kod gerekiyor.

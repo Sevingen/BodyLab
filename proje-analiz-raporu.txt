@@ -1,0 +1,91 @@
+# Proje Analiz Raporu
+
+## Projenin Mevcut Yapısı ve Özellikleri
+
+Bu proje, bir spor rutini oluşturmak için tasarlanmış bir web uygulamasıdır. Kullanıcılar, haftalık spor günlerini ve tercihleri seçerek, uygun hareketler ve rutin önerileri alabilirler. Projenin temel özellikleri şunlardır:
+
+1. **Kullanıcı Arabirimi (UI):**
+   - Kullanıcılar, haftalık spor günlerini ve tercihlerini (örneğin, PPL veya Upper/Lower) seçebilirler.
+   - Uygulama, kullanıcının seçimlerine göre hareket önerilerini sunar.
+
+2. **Hareket Havuzu:**
+   - Hareket havuzu, çeşitli kas grupları (göğüs, sirt, omuz, bacaklar, kaslar) için bir dizi hareket içerir.
+   - Her hareketin detayları, kas grubu, yardımcı kaslar, ekipman, kalıp, zorluk ve tur türü (compound veya isolation) şeklinde belirtilmiştir.
+
+3. **Rutin Onerisi:**
+   - Uygulama, kullanıcının seçimlerine göre en uygun rutin stilini önerir.
+   - Öneriler, haftalık spor günlerine ve tercihlerine göre belirlenir.
+
+4. **Otomatik Veri Girişi:**
+   - Uygulama, kullanıcı seçimlerine göre hareket önerilerini otomatik olarak doldurur.
+
+## Dosya Bağlantıları
+
+Proje dosyaları genellikle bir web geliştirme ortamında (örneğin, Visual Studio Code) düzenlenir ve genellikle aşağıdaki dosya yapısına sahiptir:
+
+```
+/proje
+    /assets
+        /css
+            style.css
+        /js
+            script.js
+    /index.html
+```
+
+- `index.html`: Ana HTML dosyası, kullanıcı arayüzünü içerir.
+- `style.css`: Stil dosyası, kullanıcı arayüzünün görünümünü tanımlar.
+- `script.js`: JavaScript dosyası, uygulamanın işlevselliğini sağlar.
+
+## Eksiklikler
+
+1. **Kullanıcı Oturumu ve Veri Kaydı:**
+   - Uygulama şu anda kullanıcı oturumu ve veri kaydı sağlamamaktadır. Kullanıcıların rutinlerini kaydetme ve geri yükleme yeteneği eksik.
+
+2. **Gelişmiş Filtreleme ve Arama:**
+   - Kullanıcılar, hareketleri daha fazla filtrelemek ve aramak için daha gelişmiş bir arama motoru veya filtreleme seçenekleri kullanamaz.
+
+3. **Responsive Tasarım:**
+   - Uygulama şu anda sadece masaüstü cihazlarda iyi bir şekilde görünmektedir. Mobil cihazlarda kullanıcı deneyimi geliştirilebilir.
+
+4. **Kesinlikli Hareket Verileri:**
+   - Hareket havuzu, bazı hareketlerin detaylarını eksik veya hatalı olarak belirlemektedir. Örneğin, bazı hareketlerin "yardimci kaslar" veya "tur türü" bilgileri eksik.
+
+5. **Kullanıcı Geri Bildirimleri:**
+   - Uygulama, kullanıcıların geri bildirimlerini toplayabilme ve uygulamayı geliştirmeye yardımcı olabilme yeteneği eksik.
+
+## Geliştirme Önerileri
+
+1. **Kullanıcı Oturumu ve Veri Kaydı:**
+   - Kullanıcıların hesap oluşturabilmesi, rutinlerini kaydetmesi ve geri yüklemesi için kullanıcı oturumu ve veri kaydı sistemleri eklenmelidir.
+
+2. **Gelişmiş Filtreleme ve Arama:**
+   - Kullanıcılar, hareketleri daha fazla filtrelemek ve aramak için daha gelişmiş bir arama motoru veya filtreleme seçenekleri eklenmelidir. Örneğin, kullanıcılar belirli bir kas grubuna, ekipmanına veya zorluk düzeyine göre hareketleri filtreleyebilmelidir.
+
+3. **Responsive Tasarım:**
+   - Uygulamanın mobil cihazlarda da iyi bir şekilde görünmesi için responsive tasarım uygulanmalıdır. Bu, CSS media queries ve flexbox gibi teknolojiler kullanılarak sağlanabilir.
+
+4. **Kesinlikli Hareket Verileri:**
+   - Hareket havuzu, bazı hareketlerin detaylarını eksik veya hatalı olarak belirlemektedir. Bu verilerin doğru ve güncel olmasına yardımcı olacak bir sistem geliştirilmelidir.
+
+5. **Kullanıcı Geri Bildirimleri:**
+   - Uygulamanın geliştirilmesini ve iyileştirilmesini sağlamak için kullanıcıların geri bildirimlerini toplayabilme ve uygulamayı geliştirmeye yardımcı olabilme yeteneği eklenmelidir. Bu, bir geri bildirim formu veya yorum bölümü aracılığıyla sağlanabilir.
+
+6. **Gelişmiş Rutin Onerisi:**
+   - Uygulama, kullanıcının fitness düzeyini, hedeflerini ve geçmişini dikkate alarak daha gelişmiş ve kişiselleştirilmiş rutin önerileri sunabilir.
+
+7. **Eğitim ve Rehberlik:**
+   - Uygulama, kullanıcıların hareketleri doğru bir şekilde yapması için eğitim ve rehberlik içerikleri sunabilir. Bu, video dersleri, görsel kılavuzlar ve yazı içerikleri aracılığıyla sağlanabilir.
+
+8. **Kesinlikli Veri Analizi:**
+   - Uygulama, kullanıcıların rutinlerini takip etmesine ve ilerlemelerini analiz etmesine yardımcı olacak veri analizi ve görselleştirme araçları eklenmelidir.
+
+9. **Eklenti ve Uzantı Sistemi:**
+   - Uygulama, kullanıcıların kendi hareketlerini ve rutinlerini ekleyebilmesi için bir eklenti veya uzantı sistemi eklenmelidir.
+
+10. **Dil Destekleri:**
+    - Uygulamanın, kullanıcıların dil tercihlerine göre çeviri ve dil desteği eklenmesi, daha geniş bir kitleye ulaşmasını sağlayacaktır.
+
+## Sonuç
+
+Bu proje, spor rutini oluşturmak için temel bir platform sunmaktadır. Ancak, kullanıcı oturumu, veri kaydı, gelişmiş filtreleme ve arama, responsive tasarım, kesinlikli hareket verileri, kullanıcı geri bildirimleri, gelişmiş rutin önerisi, eğitim ve rehberlik, veri analizi, eklenti ve uzantı sistemi ve dil destekleri gibi özellikler eklenerek daha güçlü ve kullanıcı dostu hale getirilebilir. Bu geliştirme önerileri, uygulamanın kullanıcılarına daha fazla değer sunarak, spor rutini oluşturmayı daha kolay ve eğlenceli hale getirecektir.

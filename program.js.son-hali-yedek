@@ -1,0 +1,58 @@
+// Hareketi Değiştir Butonu Ekleme
+// Bu buton, kullanıcıya bir hareketi değiştirmeyi sağlar
+// Diğer hareketler, setler, tekrarlar ve program günleri aynı kalsın
+// Değiştirilen hareketler sayfa yenilendiğinde de korunsun
+
+// Hareketi Değiştir butonu için yeni bir div ekle
+const hareketiDegistirDiv = document.createElement('div');
+hareketiDegistirDiv.className = 'hareketi-degistir-div';
+hareketiDegistirDiv.innerHTML = '<button class="hareketi-degistir-btn">Hareketi Değiştir</button>';
+
+// Hareketi Değiştir butonu ile ilgili event listener ekle
+document.querySelectorAll('.gun-karti').forEach(gunKarti => {
+    gunKarti.appendChild(hareketiDegistirDiv);
+    gunKarti.querySelector('.hareketi-degistir-btn').addEventListener('click', () => {
+        // Seçilen hareketi değiştirme fonksiyonu çağrılır
+        const secilenHareket = gunKarti.querySelector('li');
+        const yeniHareket = prompt('Yeni hareket seçin:');
+        if (yeniHareket) {
+            secilenHareket.textContent = yeniHareket;
+        }
+    });
+});
+
+// Değiştirilen hareketleri localStorage'a kaydet
+window.addEventListener('beforeunload', () => {
+    const tumKayitlar = JSON.parse(localStorage.getItem('tumKayitlar')) || [];
+    tumKayitlar.forEach(kayit => {
+        kayit.hareket.ad = kayit.hareket.ad.replace(/Hareketi Değiştir/g, '');
+    });
+    localStorage.setItem('tumKayitlar', JSON.stringify(tumKayitlar));
+});
+
+// Kadın programı seçimi guncelleme
+function guncelleKadinProgramSecimi() {
+    const cinsiyet = cinsiyetSec.value;
+    if (cinsiyet === "kadin") {
+        kadinProgramSecimi.style.display = "block";
+    } else {
+        kadinProgramSecimi.style.display = "none";
+    }
+}
+
+// Kadın programı seçimi işlevi
+function kadinProgramSecimiIslevi() {
+    const kadinProgram = kadinProgramSec.value;
+    if (kadinProgram === "dengeli") {
+        // Dengeli program için kod ekle
+    } else if (kadinProgram === "alt_vucut_odakli") {
+        // Alt vücut odaklı program için kod ekle
+    }
+}
+
+// Event listener'lar
+cinsiyetSec.addEventListener("change", guncelleKadinProgramSecimi);
+kadinProgramSec.addEventListener("change", kadinProgramSecimiIslevi);
+
+// Başlangıçta kadını program seçimi guncelle
+guncelleKadinProgramSecimi();

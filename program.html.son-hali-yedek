@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrenman Programı Oluştur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="baslik-satiri">
+            <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+                <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+            </a>
+            <h1>Antrenman Programı Oluştur</h1>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="bmi.html">BMI &amp; Yağ oranı</a>
+            <a href="program.html">Antrenman</a>
+        </nav>
+    </header>
+
+    <main class="Blog-Alani">
+        <section class="program-sihirbaz">
+            <form id="programForm">
+                <div class="form-grup">
+                    <label for="antrenmanGun">Antrenman Gün Sayısı:</label>
+                    <select id="antrenmanGun" name="antrenmanGun">
+                        <option value="3">3 Gün</option>
+                        <option value="4">4 Gün</option>
+                        <option value="5">5 Gün</option>
+                        <option value="6">6 Gün</option>
+                    </select>
+                </div>
+
+                <div class="form-grup">
+                    <label for="antrenmanHedef">Hedef:</label>
+                    <select id="antrenmanHedef" name="antrenmanHedef">
+                        <option value="kas_gelisimi">Kas Gelişimi</option>
+                        <option value="cut_koruma">Güç Koruyarak Kilo Verme</option>
+                    </select>
+                </div>
+
+                <div class="form-grup">
+                    <label for="antrenmanStil">Program Stili:</label>
+                    <select id="antrenmanStil" name="antrenmanStil">
+                        <option value="upper_lower">Upper / Lower</option>
+                        <option value="ppl">Push / Pull / Legs</option>
+                        <option value="full_body">Full Body</option>
+                        <option value="bro_split">Bro Split</option>
+                    </select>
+                </div>
+
+                <div class="form-grup">
+                    <label for="antrenmanEkipman">Ekipman:</label>
+                    <select id="antrenmanEkipman" name="antrenmanEkipman">
+                        <option value="tam_donanimli_spor_salonu">Spor Salonu</option>
+                        <option value="temel_ekipmanli_ev">Temel Ekipmanlı Ev</option>
+                        <option value="ekipmansiz_ev">Ekipmansız Ev</option>
+                    </select>
+                </div>
+
+                <div class="form-grup">
+                    <label for="kullaniciCinsiyet">Cinsiyet:</label>
+                    <select id="kullaniciCinsiyet" name="kullaniciCinsiyet">
+                        <option value="erkek">Erkek</option>
+                        <option value="kadin">Kadın</option>
+                    </select>
+                </div>
+
+                <div class="form-grup" id="kadinProgramSecimi" style="display: none;">
+                    <label for="kadinProgram">Kadın Programı Seçimi:</label>
+                    <select id="kadinProgram" name="kadinProgram">
+                        <option value="dengeli">Kadın – Dengeli</option>
+                        <option value="alt_vucut_odakli">Kadın – Alt Vücut Odaklı</option>
+                    </select>
+                </div>
+
+                <button type="button" id="programOlusturBtn">Program Oluştur</button>
+            </form>
+        </section>
+
+        <section class="program-cikti" id="programCikti"></section>
+
+        <section class="program-aksiyonlar">
+            <button type="button" id="programYazdirBtn">Programı Yazdır</button>
+            <button type="button" id="programYenileBtn">Programı Yenile</button>
+        </section>
+    </main>
+
+    <script src="program.js" defer></script>
+</body>
+</html>

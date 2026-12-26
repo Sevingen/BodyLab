@@ -1,0 +1,145 @@
+FITNESS SITE - KANITA DAYALI KOD HARITASI
+============================================================
+
+
+HTML DOSYASI: beslenme.html
+--------------------------------------------------
+JavaScript dosyaları: ['besinler.js', 'beslenme.js', 'https://cdn.jsdelivr.net/npm/chart.js']
+CSS dosyaları: ['style.css']
+HTML ID sayısı: 24
+HTML sınıf sayısı: 18
+
+
+HTML DOSYASI: bmi.html
+--------------------------------------------------
+JavaScript dosyaları: ['script.js']
+CSS dosyaları: ['style.css']
+HTML ID sayısı: 10
+HTML sınıf sayısı: 10
+
+
+HTML DOSYASI: index.html
+--------------------------------------------------
+JavaScript dosyaları: ['script.js']
+CSS dosyaları: ['style.css']
+HTML ID sayısı: 0
+HTML sınıf sayısı: 20
+
+
+HTML DOSYASI: olcumler.html
+--------------------------------------------------
+JavaScript dosyaları: ['olcumler.js', 'https://cdn.jsdelivr.net/npm/chart.js']
+CSS dosyaları: ['style.css']
+HTML ID sayısı: 18
+HTML sınıf sayısı: 15
+
+
+HTML DOSYASI: program.html
+--------------------------------------------------
+JavaScript dosyaları: ['program.js']
+CSS dosyaları: ['style.css']
+HTML ID sayısı: 10
+HTML sınıf sayısı: 9
+
+
+JAVASCRIPT DOSYASI: besinler.js
+--------------------------------------------------
+Fonksiyonlar: []
+ID seçicileri: []
+Sınıf seçicileri: []
+localStorage anahtarları: []
+
+
+JAVASCRIPT DOSYASI: beslenme.js
+--------------------------------------------------
+Fonksiyonlar: ['besin', 'besinBilgileriniGoster', 'gunlukToplamlariGuncelle', 'modalKapatFonksiyonu', 'ogunleriGoster', 'porsiyonSecenekleriniOlustur', 'porsiyonlar', 'secilenMiktariHesapla', 'sonuclar', 'toplam', 'verileriKaydet', 'yemekSec', 'yiyecek', 'yiyecekDuzenle', 'yiyecekSil']
+ID seçicileri: ['alinanKalori', 'alinanKarbonhidrat', 'alinanProtein', 'alinanYag', 'kalanKalori', 'karbonhidratCubuk', 'modalKapat', 'oguneEkleBtn', 'porsiyonGramBilgisi', 'porsiyonMiktari', 'porsiyonTuru', 'proteinCubuk', 'seciliYemekAdi', 'yagCubuk', 'yemekArama', 'yemekAramaSonuclari', 'yemekBesinBilgisi', 'yemekDetay', 'yemekModal']
+Sınıf seçicileri: ['yemek-ekle-btn']
+localStorage anahtarları: ['bodylabBeslenmeGunlugu']
+
+
+JAVASCRIPT DOSYASI: olcumler.js
+--------------------------------------------------
+Fonksiyonlar: ['enAzBirDeger', 'grafikOlustur', 'grafikleriGuncelle', 'listeyiGuncelle', 'olcumleriSil', 'siraliOlcumler']
+ID seçicileri: ['olcumForm', 'olcumListesi', 'olcumTarihi']
+Sınıf seçicileri: []
+localStorage anahtarları: ['bodylabOlcumler']
+
+
+JAVASCRIPT DOSYASI: program.js
+--------------------------------------------------
+Fonksiyonlar: ['adaylar', 'bolgeler', 'cinsiyetKuraliAL', 'ekHareketler', 'escapeDinleyicisi', 'gunDongusuOlustur', 'gunHareketleriniSec', 'guncelleKadinProgramSecimi', 'haftalikHedefSet', 'hareketDegistirmeModaliniAc', 'hareketleriKaristir', 'havuz', 'hedefKuraliAL', 'kasGruplari', 'kayit', 'kayitliProgramiYukle', 'maxSet', 'modalAc', 'modalKapat', 'modalStiliniEkle', 'onerilenStilBul', 'ozetSatiri', 'pplAdlari', 'programiEkranaBas', 'programiKaydet', 'setleriDagit', 'sirali', 'stilSecenekleriniGuncelle', 'tumKayitlar', 'uygunAlternatifler']
+ID seçicileri: ['antrenmanEkipman', 'antrenmanGun', 'antrenmanHedef', 'antrenmanStil', 'hareketModalStilleri', 'kadinProgram', 'kadinProgramSecimi', 'kullaniciCinsiyet', 'programCikti', 'programEkrani', 'programOlusturBtn', 'programYazdirBtn', 'programYenileBtn', 'stilOneriNotu']
+Sınıf seçicileri: ['alternatif-hareket-karti', 'hareket-karti', 'modal-kapat']
+localStorage anahtarları: ['bodyLabAktifProgram']
+
+
+JAVASCRIPT DOSYASI: script.js
+--------------------------------------------------
+Fonksiyonlar: ['bmrHesapla', 'kalcaGorunurlugu']
+ID seçicileri: ['aktivite', 'bel', 'boy', 'boyun', 'cinsiyet', 'kalca', 'kalca-alani', 'kilo', 'kullaniciCinsiyet', 'sonuc', 'yas', 'yaş']
+Sınıf seçicileri: []
+localStorage anahtarları: []
+
+
+HTML - JAVASCRIPT BAĞLANTI KONTROLÜ
+============================================================
+
+beslenme.html
+  BULUNDU: besinler.js
+  BULUNDU: beslenme.js
+  BULUNAMADI: https://cdn.jsdelivr.net/npm/chart.js
+
+bmi.html
+  BULUNDU: script.js
+
+index.html
+  BULUNDU: script.js
+
+olcumler.html
+  BULUNDU: olcumler.js
+  BULUNAMADI: https://cdn.jsdelivr.net/npm/chart.js
+
+program.html
+  BULUNDU: program.js
+
+
+HTML - JAVASCRIPT ID KONTROLÜ
+============================================================
+
+JS: besinler.js
+  HTML: beslenme.html
+  HTML'de bulunamayan ID'ler: []
+
+JS: beslenme.js
+  HTML: beslenme.html
+  HTML'de bulunamayan ID'ler: []
+
+JS: olcumler.js
+  HTML: olcumler.html
+  HTML'de bulunamayan ID'ler: []
+
+JS: program.js
+  HTML: program.html
+  HTML'de bulunamayan ID'ler: ['hareketModalStilleri', 'programEkrani', 'programYazdirBtn', 'programYenileBtn', 'stilOneriNotu']
+
+JS: script.js
+  HTML: bmi.html
+  HTML'de bulunamayan ID'ler: ['kullaniciCinsiyet', 'yas']
+  HTML: index.html
+  HTML'de bulunamayan ID'ler: ['aktivite', 'bel', 'boy', 'boyun', 'cinsiyet', 'kalca', 'kalca-alani', 'kilo', 'kullaniciCinsiyet', 'sonuc', 'yas', 'yaş']
+
+
+TARANAN DOSYALAR
+============================================================
+besinler.js (69356 karakter)
+beslenme.html (4499 karakter)
+beslenme.js (12647 karakter)
+bmi.html (4257 karakter)
+index.html (4889 karakter)
+olcumler.html (4901 karakter)
+olcumler.js (6272 karakter)
+program.html (3979 karakter)
+program.js (59766 karakter)
+script.js (4124 karakter)
+style.css (29321 karakter)

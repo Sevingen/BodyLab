@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="logo.jpg">
     <script src="script.js" defer></script>
+    <script src="site-menu.js" defer></script>
+    <script type="module" src="auth.js?v=20261226b"></script>
 </head>
 <body>
     <header class="ust-bar">
@@ -17,11 +19,17 @@
             <h1>BodyLab</h1>
         </div>
 
-        <nav class="menu">
-            <a href="index.html">Ana Sayfa</a>
-            <a href="bmi.html">BMI &amp; Yağ oranı</a>
-            <a href="program.html">Antrenman</a>
-        </nav>
+       <button class="hamburger-menu" id="hamburgerMenuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="siteMenu">
+           <span></span><span></span><span></span>
+       </button>
+       <nav class="menu site-menu" id="siteMenu" aria-label="Ana navigasyon">
+           <a href="index.html">Ana Sayfa</a>
+           <a href="bmi.html">BMI / Yağ Oranı</a>
+           <a href="program.html">Antrenman</a>
+           <a href="olcumler.html">Vücut Takibi</a>
+           <a href="beslenme.html">Beslenme Günlüğü</a>
+           <a href="anatomi.html">Antrenman Kütüphanesi</a>
+       </nav>
     </header>
 
     <div class="curl-kenar curl-sol" aria-hidden="true">
@@ -47,56 +55,67 @@
     </div>
 
     <main class="Blog-Alani">
+        <section class="ana-hero" aria-label="BodyLab'a hoş geldiniz">
+            <div>
+                <span class="ana-hero-etiket">Kişisel fitness alanı</span>
+                <h2>Hedefini belirle, düzenli ilerle.</h2>
+                <p>Vücut değerlerini hesapla, antrenmanını oluştur ve beslenme ile gelişimini tek yerden takip et.</p>
+            </div>
+            <a href="program.html" class="ana-hero-butonu">Antrenmana Başla</a>
+        </section>
+
         <section class="bilgi-alani" aria-label="BodyLab Temel Rehber">
             <article class="bilgi-karti">
-                <h2>Kalori Açığı Mantığı</h2>
-                <p>
-                    Günlük harcamanın (TDEE/BMR + aktivite) altında kalmak yağ kaybı sağlar.
-                    Çok sert kesintiler performansı ve toparlanmayı düşürür; sürdürülebilir
-                    bir açıkta tartıdaki iniş daha temiz ilerler.
-                </p>
+                <h2>Kalori Dengesi</h2>
+                <p>Düzenli ölçüm ve sürdürülebilir bir kalori planı, gelişimi daha görünür hale getirir.</p>
             </article>
 
             <article class="bilgi-karti">
-                <h2>Protein Mantığı</h2>
-                <p>
-                    Açık döneminde protein hedefi, kas kütlesini korumak ve tokluğu tutmak
-                    için kritik. Günlük alımı öğünlere bölmek ve antrenman sonrası toparlanmayı
-                    desteklemek pratik sonuç verir.
-                </p>
+                <h2>Protein ve Makrolar</h2>
+                <p>Protein, karbonhidrat ve yağ hedeflerini günlük beslenme kayıtlarınla takip et.</p>
             </article>
 
             <article class="bilgi-karti">
-                <h2>Antrenman ve Toparlanma</h2>
-                <p>
-                    Ağır bileşik hareketlerde formu korumak, yan destek hareketlerinde
-                    eklem konforunu gözetmek ve düzenli uyku almak uzun vadede en büyük farkı
-                    yaratır.
-                </p>
+                <h2>İzleme ve Toparlanma</h2>
+                <p>Vücut ölçülerini kaydet, gelişimi gör ve toparlanmaya yeterli zaman ayır.</p>
             </article>
         </section>
 
-        <section class="aksiyon-kartlari" aria-label="Hızlı Araçlar">
-            <article class="yazi-karti">
-                <span class="etiket">Hesaplayıcı</span>
-                <h2>BMI ve Makro Hesaplayıcı</h2>
-                <p>
-                    Boy, kilo, yaş ve çevre ölçülerine göre temel değerlerini gör;
-                    ardından antrenman sihirbazına geç.
-                </p>
-                <a href="bmi.html" class="kart-link">BMI &amp; Makro Sayfasına git</a>
-            </article>
+<section class="aksiyon-kartlari" aria-label="Hızlı Araçlar">
 
-            <article class="yazi-karti">
-                <span class="etiket">Sihirbaz</span>
-                <h2>Kendi Antrenmanını Planla!</h2>
-                <p>
-                    Hedefine, haftalık gün sayına ve ekipmanına göre bölünmüş
-                    antrenman planını oluştur; set, tekrar ve kas dağılımını tek ekranda gör.
-                </p>
-                <a href="program.html" class="kart-link">Antrenman Sihirbazına git</a>
-            </article>
-        </section>
+    <article class="yazi-karti">
+        <span class="etiket">Hesaplayıcı</span>
+        <h2>BMI ve Yağ Oranı</h2>
+        <p>Boy, kilo ve ölçülerini kullanarak temel değerlerini hesapla.</p>
+        <a href="bmi.html" class="kart-link">Hesaplamaya Git</a>
+    </article>
+
+    <article class="yazi-karti">
+        <span class="etiket">Antrenman</span>
+        <h2>Kendi Programını Oluştur</h2>
+        <p>Hedefine ve haftalık gün sayına göre düzenli bir çalışma planı hazırla.</p>
+        <a href="program.html" class="kart-link">Program Oluştur</a>
+    </article>
+
+    <article class="yazi-karti">
+        <span class="etiket">Gelişim</span>
+        <h2>Vücut Ölçülerini Takip Et</h2>
+        <p>Kilo ve çevre ölçülerini kaydedip zaman içindeki değişimini incele.</p>
+        <a href="olcumler.html" class="kart-link">Ölçülerime Git</a>
+    </article>
+<article class="yazi-karti">
+    <span class="etiket">Beslenme</span>
+    <h2>Günlük Beslenmeni Kaydet</h2>
+    <p>Öğünlerini, kalori ve makrolarını tek ekrandan takip et.</p>
+    <a href="beslenme.html" class="kart-link">Beslenme Günlüğü</a>
+</article>
+<article class="yazi-karti">
+    <span class="etiket">Anatomi</span>
+    <h2>Kas ve Hareketleri İncele</h2>
+    <p>Gerçek 3D model üzerinde kasları seç ve uygun egzersizleri görüntüle.</p>
+    <a href="anatomi.html" class="kart-link">3D Anatomiye Git</a>
+</article>
+</section>
     </main>
 </body>
 </html>

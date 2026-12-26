@@ -3,76 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BodyLab Antrenman Programı</title>
+    <title>Antrenman Programı Oluştur</title>
     <link rel="stylesheet" href="style.css">
+    <script src="site-menu.js" defer></script>
+    <script type="module" src="auth.js?v=20261226b"></script>
 </head>
 <body>
-<header class="ust-bar">
-  <div class="baslik-satiri">
-    <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
-      <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
-    </a>
-    <h1>BodyLab</h1>
-  </div>
+    <header class="ust-bar">
+        <div class="baslik-satiri">
+            <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+                <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+            </a>
+            <h1>Antrenman Programı Oluştur</h1>
+        </div>
 
-  <nav class="menu">
-    <a href="index.html">Ana Sayfa</a>
-    <a href="bmi.html">BMI &amp; Yağ oranı</a>
-    <a href="program.html">Antrenman</a>
-  </nav>
-</header>
+        <button class="hamburger-menu" id="hamburgerMenuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="siteMenu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu site-menu" id="siteMenu" aria-label="Ana navigasyon">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="bmi.html">BMI / Yağ Oranı</a>
+            <a href="program.html">Antrenman</a>
+            <a href="olcumler.html">Vücut Takibi</a>
+            <a href="beslenme.html">Beslenme Günlüğü</a>
+            <a href="anatomi.html">Antrenman Kütüphanesi</a>
+        </nav>
+    </header>
 
-<section id="programSihirbazi">
-    <div>
-        <label for="antrenmanGun">Haftada kaç gün?</label>
-        <select id="antrenmanGun">
-            <option value="2">2 Gün</option>
-            <option value="3">3 Gün</option>
-            <option value="4">4 Gün</option>
-            <option value="5">5 Gün</option>
-            <option value="6">6 Gün</option>
-        </select>
-    </div>
+    <main class="Blog-Alani">
+        <section class="program-sihirbaz">
+            <form id="programForm">
+                <div class="form-grup">
+                    <label for="antrenmanGun">Antrenman Gün Sayısı:</label>
+                    <select id="antrenmanGun" name="antrenmanGun">
+                        <option value="3">3 Gün</option>
+                        <option value="4">4 Gün</option>
+                        <option value="5">5 Gün</option>
+                        <option value="6">6 Gün</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label for="antrenmanHedef">Antrenman Hedefi:</label>
+                    <select id="antrenmanHedef" name="antrenmanHedef">
+                        <option value="kas_gelisimi">Kas Gelişimi</option>
+                        <option value="cut_koruma">Güç Koruyarak Kilo Verme</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label for="antrenmanStil">Antrenman Stili:</label>
+                    <select id="antrenmanStil" name="antrenmanStil">
+                        <option value="full_body">Full Body</option>
+                        <option value="upper_lower">Upper / Lower</option>
+                        <option value="ppl">Push / Pull / Legs</option>
+                        <option value="bro_split">Bro Split</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label for="kullaniciCinsiyet">Cinsiyet:</label>
+                    <select id="kullaniciCinsiyet" name="kullaniciCinsiyet">
+                        <option value="erkek">Erkek</option>
+                        <option value="kadin">Kadın</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <label for="antrenmanEkipman">Ekipman:</label>
+                    <select id="antrenmanEkipman" name="antrenmanEkipman">
+                        <option value="tam_donanimli_spor_salonu">Tam Donanımlı Spor Salonu</option>
+                        <option value="temel_ekipmanli_ev">Temel Ekipmanlı Ev</option>
+                        <option value="ekipmansiz_ev">Ekipmanlısız Ev</option>
+                    </select>
+                </div>
+                <div class="form-grup" id="kadinProgramSecimi" style="display: none;">
+                    <label for="kadinProgram">Kadın Programı:</label>
+                    <select id="kadinProgram" name="kadinProgram">
+                        <option value="dengeli">Dengeli</option>
+                        <option value="alt_vucut_odakli">Alt Vücut Odaklı</option>
+                    </select>
+                </div>
+                <div class="form-grup">
+                    <button type="button" id="programOlusturBtn">Program Oluştur</button>
+                </div>
+            </form>
+        </section>
+        <section class="program-cikti" id="programCikti"></section>
+        <button type="button" id="antrenmaniHesabaKaydetBtn" class="hesap-kayit-butonu">
+            Antrenmanı Kaydet
+        </button>
+        <div id="programKayitBildirim" class="program-kayit-bildirim" role="status" aria-live="polite"></div>
+    </main>
 
-    <div>
-        <label for="kullaniciCinsiyet">Cinsiyet / Odak</label>
-        <select id="kullaniciCinsiyet">
-            <option value="erkek">Erkek</option>
-            <option value="kadin">Kadın (Alt Vücut Odaklı)</option>
-        </select>
-    </div>
-
-    <div>
-        <label for="antrenmanHedef">Hedefin ne?</label>
-        <select id="antrenmanHedef">
-            <option value="kas_guc">Güçlenip kas inşa etmek</option>
-            <option value="cut_koruma">Güç koruyarak kilo vermek</option>
-        </select>
-    </div>
-
-    <div>
-        <label for="antrenmanStil">Program Stili</label>
-        <select id="antrenmanStil">
-            <option value="ppl">Push Pull Legs</option>
-            <option value="upper_lower">Upper Lower</option>
-            <option value="full_body">Full Body</option>
-            <option value="bro_split">Bro Split</option>
-        </select>
-    </div>
-
-    <p id="stilOneriNotu"></p>
-    <button type="button" id="programOlusturBtn">Programı Oluştur</button>
-</section>
-
-<main id="programEkrani" hidden>
-    <div class="program-aksiyonlar">
-        <button type="button" id="programYazdirBtn">Programı Çıktı al</button>
-        <button type="button" id="programYenileBtn">Seçimleri Değiştir</button>
-    </div>
-    <div id="programCikti"></div>
-</main>
-<script src="program.js"></script>
-
-
+    <script src="program.js?v=20261226"></script>
 </body>
 </html>

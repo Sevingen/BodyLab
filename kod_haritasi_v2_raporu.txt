@@ -1,0 +1,89 @@
+KOD HARITASI V2 RAPORU
+Proje: C:\Users\Bilgisayar\Desktop\Fitness-site
+Taranan dosya: 11 (HTML: 5, JS: 5, CSS: 1)
+
+=== 1. KESIN HATALAR ===
+Yok
+
+=== 2. OLASI DURUMLAR / DINAMIK KONTROLLER ===
+program.js -> 'hareketModalStilleri' HTML'de yok (dinamik uretim veya null-guard olabilir)
+program.js -> 'programEkrani' HTML'de yok (dinamik uretim veya null-guard olabilir)
+program.js -> 'stilOneriNotu' HTML'de yok (dinamik uretim veya null-guard olabilir)
+script.js -> 'yas' HTML'de yok (dinamik uretim veya null-guard olabilir)
+
+=== 3. SAYFA BAGLANTI HARITASI ===
+beslenme.html
+  |-- CSS: style.css
+  |-- JS: besinler.js
+  |-- JS: beslenme.js
+  |-- JS: https://cdn.jsdelivr.net/npm/chart.js (CDN)
+  |-- ID sayisi: 28 | Class sayisi: 19
+bmi.html
+  |-- CSS: style.css
+  |-- CSS: logo.jpg
+  |-- JS: script.js
+  |-- ID sayisi: 10 | Class sayisi: 10
+index.html
+  |-- CSS: style.css
+  |-- CSS: logo.jpg
+  |-- JS: script.js
+  |-- ID sayisi: 0 | Class sayisi: 19
+olcumler.html
+  |-- CSS: style.css
+  |-- JS: olcumler.js
+  |-- JS: https://cdn.jsdelivr.net/npm/chart.js (CDN)
+  |-- ID sayisi: 18 | Class sayisi: 15
+program.html
+  |-- CSS: style.css
+  |-- JS: program.js
+  |-- ID sayisi: 10 | Class sayisi: 9
+
+=== 4. LOCALSTORAGE HARITASI ===
+beslenme.js: bodylabBeslenmeGunlugu
+olcumler.js: bodylabOlcumler
+program.js: bodyLabAktifProgram
+
+=== 5. FONKSIYON HARITASI ===
+[besinler.js]
+[beslenme.js]
+  - aktifKayitlariGetir | cagirir: ['bosGunKaydiOlustur', 'gunlukToplamlariGuncelle', 'ogunleriGoster', 'tarihiKaydir', 'tarihiKaydirStr', 'tarihiSenkronizeEt', 'verileriKaydet'] | DOM: -
+  - besinBilgileriniGoster | cagirir: ['secilenMiktariHesapla'] | DOM: -
+  - bosGunKaydiOlustur | cagirir: ['aktifKayitlariGetir', 'bugunTarihiGetir', 'tarihiKaydirStr', 'verileriKaydet'] | DOM: -
+  - bugunTarihiGetir | cagirir: ['aktifKayitlariGetir', 'bosGunKaydiOlustur', 'tarihiKaydirStr', 'tarihiSenkronizeEt', 'verileriKaydet'] | DOM: -
+  - gunlukToplamlariGuncelle | cagirir: ['aktifKayitlariGetir'] | DOM: ['alinanKalori', 'alinanKarbonhidrat', 'alinanProtein', 'alinanYag', 'kalanKalori', 'karbonhidratCubuk', 'proteinCubuk']
+  - modalKapatFonksiyonu | cagirir: - | DOM: -
+  - ogunleriGoster | cagirir: ['aktifKayitlariGetir', 'yiyecekDuzenle'] | DOM: -
+  - porsiyonSecenekleriniOlustur | cagirir: ['secilenMiktariHesapla'] | DOM: -
+  - secilenMiktariHesapla | cagirir: ['modalKapatFonksiyonu'] | DOM: -
+  - tarihiKaydir | cagirir: ['bugunTarihiGetir', 'porsiyonSecenekleriniOlustur', 'tarihiKaydirStr', 'tarihiSenkronizeEt'] | DOM: -
+  - tarihiKaydirStr | cagirir: ['aktifKayitlariGetir', 'bosGunKaydiOlustur', 'bugunTarihiGetir', 'tarihiSenkronizeEt', 'verileriKaydet'] | DOM: -
+  - tarihiSenkronizeEt | cagirir: ['aktifKayitlariGetir', 'bugunTarihiGetir', 'gunlukToplamlariGuncelle', 'ogunleriGoster', 'porsiyonSecenekleriniOlustur', 'tarihiKaydir', 'tarihiKaydirStr'] | DOM: -
+  - verileriKaydet | cagirir: ['aktifKayitlariGetir', 'bugunTarihiGetir', 'gunlukToplamlariGuncelle', 'ogunleriGoster', 'tarihiKaydir', 'tarihiKaydirStr', 'tarihiSenkronizeEt'] | DOM: -
+  - yemekSec | cagirir: ['besinBilgileriniGoster', 'porsiyonSecenekleriniOlustur', 'secilenMiktariHesapla'] | DOM: -
+  - yiyecekDuzenle | cagirir: ['aktifKayitlariGetir', 'besinBilgileriniGoster', 'gunlukToplamlariGuncelle', 'porsiyonSecenekleriniOlustur'] | DOM: -
+  - yiyecekSil | cagirir: ['aktifKayitlariGetir', 'gunlukToplamlariGuncelle', 'ogunleriGoster', 'porsiyonSecenekleriniOlustur', 'verileriKaydet', 'yiyecekDuzenle'] | DOM: -
+[olcumler.js]
+  - grafikOlustur | cagirir: - | DOM: -
+  - grafikleriGuncelle | cagirir: - | DOM: -
+  - listeyiGuncelle | cagirir: ['olcumleriSil'] | DOM: -
+  - olcumleriSil | cagirir: ['grafikOlustur', 'listeyiGuncelle'] | DOM: -
+[program.js]
+  - cinsiyetKuraliAL | cagirir: ['onerilenStilBul', 'stilSecenekleriniGuncelle'] | DOM: -
+  - gunDongusuOlustur | cagirir: - | DOM: -
+  - gunHareketleriniSec | cagirir: ['hareketleriKaristir'] | DOM: -
+  - guncelleKadinProgramSecimi | cagirir: ['kayitliProgramiYukle'] | DOM: -
+  - haftalikHedefSet | cagirir: ['setleriDagit'] | DOM: -
+  - hareketDegistirmeModaliniAc | cagirir: ['modalStiliniEkle'] | DOM: -
+  - hareketleriKaristir | cagirir: ['hedefKuraliAL'] | DOM: -
+  - hedefKuraliAL | cagirir: ['gunDongusuOlustur'] | DOM: -
+  - kayitliProgramiYukle | cagirir: ['guncelleKadinProgramSecimi', 'stilSecenekleriniGuncelle'] | DOM: -
+  - modalAc | cagirir: ['guncelleKadinProgramSecimi', 'hareketDegistirmeModaliniAc', 'kayitliProgramiYukle', 'programiKaydet'] | DOM: -
+  - modalStiliniEkle | cagirir: - | DOM: ['hareketModalStilleri']
+  - onerilenStilBul | cagirir: ['stilSecenekleriniGuncelle'] | DOM: -
+  - programiEkranaBas | cagirir: ['cinsiyetKuraliAL', 'gunDongusuOlustur', 'gunHareketleriniSec', 'hareketleriKaristir', 'hedefKuraliAL'] | DOM: -
+  - programiKaydet | cagirir: ['modalStiliniEkle'] | DOM: ['hareketModalStilleri']
+  - setleriDagit | cagirir: ['haftalikHedefSet'] | DOM: -
+  - stilSecenekleriniGuncelle | cagirir: ['onerilenStilBul'] | DOM: -
+[script.js]
+  - bmrHesapla | cagirir: ['kalcaGorunurlugu'] | DOM: ['bel', 'boy', 'boyun', 'kalca', 'kilo', 'yas', 'yaş']
+  - kalcaGorunurlugu | cagirir: ['bmrHesapla'] | DOM: ['bel', 'boy', 'boyun', 'kalca', 'kilo', 'yas', 'yaş']

@@ -1,0 +1,11 @@
+[33mcommit 23d4e0d39d420c585f2ab7d0eacc9caaf10bc191[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Emre <emre-sevingen33@outlook.com>
+Date:   Thu Dec 24 15:50:37 2026 +0300
+
+    feat: Kadın programı seçimini düzeltmek için HTML ve JavaScript değişiklikleri yapıldı.
+    
+    Co-authored-by: aider (ollama_chat/qwen2.5-coder:14b) <aider@aider.chat>
+
+ program.html |   7 [32m+[m[31m-[m
+ program.js   | 521 [32m+++[m[31m--------------------------------------------------------[m
+ 2 files changed, 22 insertions(+), 506 deletions(-)

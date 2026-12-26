@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyLab | Antrenman Kütüphanesi</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="anatomi.js"></script>
+    <script src="site-menu.js" defer></script>
+    <script type="module" src="auth.js?v=20261226b"></script>
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="baslik-satiri">
+            <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+                <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+            </a>
+            <h1>BodyLab</h1>
+        </div>
+
+        <button class="hamburger-menu" id="hamburgerMenuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="siteMenu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu site-menu" id="siteMenu" aria-label="Ana navigasyon">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="bmi.html">BMI / Yağ Oranı</a>
+            <a href="program.html">Antrenman</a>
+            <a href="olcumler.html">Vücut Takibi</a>
+            <a href="beslenme.html">Beslenme Günlüğü</a>
+            <a href="anatomi.html">Antrenman Kütüphanesi</a>
+        </nav>
+    </header>
+
+    <main class="anatomi-container">
+        <section class="anatomi-baslik">
+            <h1>Antrenman Kütüphanesi</h1>
+            <p>Kasları incele, egzersizleri filtrele ve puanlı önerilerden bütüne uygun olanları seç.</p>
+        </section>
+
+        <nav class="kutuphane-sekmeler" aria-label="Antrenman Kütüphanesi bölümleri">
+            <button type="button" class="kutuphane-sekme aktif" data-kutuphane-bolum="3d">3D Anatomi</button>
+            <button type="button" class="kutuphane-sekme" data-kutuphane-bolum="katalog">Egzersiz Kütüphanesi</button>
+        </nav>
+
+        <section class="kutuphane-bolum aktif" id="anatomiBolumu" data-kutuphane-bolum="3d">
+        <section class="anatomi-layout" aria-label="İnteraktif 3D anatomi modülü">
+            <div class="anatomi-viewport" id="anatomiViewport">
+                <div class="anatomi-yukleniyor" id="anatomiYukleniyor" role="status" aria-live="polite">
+                    <div class="anatomi-yukleniyor-icerik">
+                        <strong id="anatomiYuklemeMetni">3D anatomi modeli yükleniyor...</strong>
+                        <div class="anatomi-yukleme-cubugu" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="anatomi-kontrol-paneli" aria-label="Anatomi kontrolleri">
+                <div class="anatomi-gorunum-butonlari">
+                    <button type="button" id="onGorunumBtn" class="aktif">Ön Görünüm</button>
+                    <button type="button" id="arkaGorunumBtn">Arka Görünüm</button>
+                </div>
+
+                <div class="anatomi-kas-bilgisi" id="anatomiKasBilgisi" aria-live="polite">
+                    <span>Seçili kas</span>
+                    <h2 id="seciliKasAdi">Bir kas seçin</h2>
+                    <p id="seciliKasAciklama">Model üzerindeki bir kasın parçasına tıklayın.</p>
+                    <button type="button" id="secimiTemizleBtn" disabled>Seçimi kaldır</button>
+                </div>
+
+                <div class="anatomi-durum" id="anatomiDurum">
+                    Gerçek anatomi modelinin yüklenmesi bekleniyor.
+                </div>
+            </aside>
+        </section>
+
+        <section class="egzersiz-kutuphane" id="egzersizKutuphane" aria-labelledby="egzersizBaslik">
+            <div class="egzersiz-baslik-satiri">
+                <div>
+                    <span class="egzersiz-etiket">Egzersiz Kütüphanesi</span>
+                    <h2 id="egzersizBaslik">Seçili kas için egzersizler</h2>
+                </div>
+                <div class="egzersiz-oklar">
+                    <button type="button" id="egzersizOncekiBtn" aria-label="Önceki egzersiz kartı">←</button>
+                    <button type="button" id="egzersizSonrakiBtn" aria-label="Sonraki egzersiz kartı">→</button>
+                </div>
+            </div>
+            <div class="egzersiz-kartlari" id="egzersizKartlari" tabindex="0" aria-live="polite"></div>
+        </section>
+        </section>
+
+        <section class="kutuphane-bolum" id="egzersizBolumu" data-kutuphane-bolum="katalog">
+            <div class="tam-egzersiz-kutuphane">
+                <div class="egzersiz-filtreleri">
+                    <label>
+                        Kas grubu
+                        <select id="egzersizKasFiltre">
+                            <option value="all">Tüm kas grupları</option>
+                        </select>
+                    </label>
+                    <label>
+                        Ekipman
+                        <select id="egzersizEkipmanFiltre">
+                            <option value="all">Tüm ekipmanlar</option>
+                            <option value="bodyweight">Vücut ağırlığı</option>
+                            <option value="dumbbell">Dambıl</option>
+                            <option value="barbell">Halter</option>
+                            <option value="machine">Makine</option>
+                            <option value="cable">Kablo</option>
+                            <option value="band">Egzersiz bandı</option>
+                            <option value="other">Diğer</option>
+                        </select>
+                    </label>
+                    <label>
+                        Sıralama
+                        <select id="egzersizPuanFiltre">
+                            <option value="desc">Yıldız puanı: yüksekten düşüğe</option>
+                            <option value="asc">Yıldız puanı: düşükten yükseğe</option>
+                            <option value="name">Ada göre</option>
+                        </select>
+                    </label>
+                </div>
+                <p class="egzersiz-katalog-sonuc" id="egzersizKatalogSonuc" aria-live="polite"></p>
+                <div class="egzersiz-katalog-grid" id="egzersizKatalogGrid"></div>
+            </div>
+        </section>
+
+        <section class="anatomi-attribution" aria-label="Model lisans ve atıf bilgisi">
+            <strong>Model atıfı:</strong>
+            Écorché (Charleeh/ecorche), CC BY-SA 4.0.
+            BodyParts3D, © The Database Center for Life Science, CC BY 4.0
+            ve Z-Anatomy tarafından Gauthier Kervyn, CC BY-SA 4.0.
+            Bu modelleri incelemek, değiştirmek veya paylaşmak lisans şartlarına tabidir.
+            Bu modül klinik veya teşhis amacıyla kullanılmaz.
+        </section>
+
+        <section class="anatomi-attribution" aria-label="Egzersiz görselleri lisans bilgisi">
+            <strong>Egzersiz görselleri:</strong>
+            Open Exercise Illustrations (hitmanrepo/open-exercise-illustrations), CC0 1.0 Public Domain.
+            Görseller yapay zekâ ile hazırlanmış illüstrasyonlardır; formu klinik veya eğitmen onayı yerine geçmez.
+        </section>
+    </main>
+</body>
+</html>

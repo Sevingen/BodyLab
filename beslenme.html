@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyLab | Beslenme Günlüğü</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="besinler.js" defer></script>
+    <script src="beslenme.js" defer></script>
+    <script src="site-menu.js" defer></script>
+    <script type="module" src="auth.js?v=20261226b"></script>
+</head>
+<body>
+
+    <!-- YİYECEK EKLEME PENCERESİ -->
+    <div class="yemek-modal" id="yemekModal">
+
+        <div class="yemek-modal-icerik">
+
+            <div class="modal-baslik">
+                <h2>Yiyecek Ekle</h2>
+                <button id="modalKapat">&times;</button>
+            </div>
+
+            <input
+                type="text"
+                id="yemekArama"
+                placeholder="Yiyecek ara... Örn: Yumurta, Tavuk"
+            >
+
+            <div id="yemekAramaSonuclari"></div>
+
+            <div id="yemekDetay" style="display: none;">
+
+                <h3 id="seciliYemekAdi"></h3>
+
+                <label for="porsiyonTuru">Porsiyon türü</label>
+
+                <select id="porsiyonTuru"></select>
+
+                <label for="porsiyonMiktari">Miktar</label>
+
+                <input
+                    type="number"
+                    id="porsiyonMiktari"
+                    value="1"
+                    min="0.1"
+                    step="0.1"
+                >
+
+                <div id="porsiyonGramBilgisi"></div>
+
+                <div id="yemekBesinBilgisi"></div>
+
+                <button id="oguneEkleBtn">
+                    Öğüne Ekle
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <header class="ust-bar">
+        <div class="baslik-satiri">
+            <a href="index.html" class="logo-kapsayici" aria-label="BodyLab Ana Sayfa">
+                <img src="logo.jpg" alt="BodyLab Logo" class="logo-img">
+            </a>
+            <h1>BodyLab</h1>
+        </div>
+
+        <button class="hamburger-menu" id="hamburgerMenuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="siteMenu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu site-menu" id="siteMenu" aria-label="Ana navigasyon">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="bmi.html">BMI / Yağ Oranı</a>
+            <a href="program.html">Antrenman</a>
+            <a href="olcumler.html">Vücut Takibi</a>
+            <a href="beslenme.html">Beslenme Günlüğü</a>
+            <a href="anatomi.html">Antrenman Kütüphanesi</a>
+        </nav>
+    </header>
+
+
+<main class="beslenme-container">
+
+    <section class="beslenme-baslik">
+        <h1>Beslenme Günlüğü</h1>
+        <p>Günlük beslenmeni takip et, hedeflerine ulaş.</p>
+    </section>
+
+    <div class="tarih-cubugu">
+        <button id="oncekiGunBtn">←</button>
+        <input type="date" id="aktifTarihInput">
+        <button id="sonrakiGunBtn">→</button>
+        <button id="bugunBtn">Bugün</button>
+    </div>
+
+    <section class="gunluk-ozet">
+
+        <div class="kalori-karti">
+            <h3>Günlük Kalori</h3>
+            <div class="kalori-deger">
+                <span id="alinanKalori">0</span>
+                <span>/</span>
+                <span id="kaloriHedefi">2500</span>
+            </div>
+            <p>Kalan: <strong id="kalanKalori">2500</strong> kcal</p>
+        </div>
+
+        <div class="makro-karti">
+            <h3>Protein</h3>
+            <p><span id="alinanProtein">0</span> / 150 g</p>
+            <div class="makro-cubuk">
+                <div id="proteinCubuk"></div>
+            </div>
+        </div>
+
+        <div class="makro-karti">
+            <h3>Karbonhidrat</h3>
+            <p><span id="alinanKarbonhidrat">0</span> / 250 g</p>
+            <div class="makro-cubuk">
+                <div id="karbonhidratCubuk"></div>
+            </div>
+        </div>
+
+        <div class="makro-karti">
+            <h3>Yağ</h3>
+            <p><span id="alinanYag">0</span> / 70 g</p>
+            <div class="makro-cubuk">
+                <div id="yagCubuk"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="ogunler">
+        <h2>Günlük Öğünler</h2>
+
+        <div class="ogun-karti">
+            <h3>Kahvaltı</h3>
+            <div id="kahvaltiListesi"></div>
+            <button class="yemek-ekle-btn" data-ogun="kahvalti">
+                + Yiyecek Ekle
+            </button>
+        </div>
+
+        <div class="ogun-karti">
+            <h3>Öğle Yemeği</h3>
+            <div id="ogleListesi"></div>
+            <button class="yemek-ekle-btn" data-ogun="ogle">
+                + Yiyecek Ekle
+            </button>
+        </div>
+
+        <div class="ogun-karti">
+            <h3>Akşam Yemeği</h3>
+            <div id="aksamListesi"></div>
+            <button class="yemek-ekle-btn" data-ogun="aksam">
+                + Yiyecek Ekle
+            </button>
+        </div>
+
+        <div class="ogun-karti">
+            <h3>Ara Öğünler</h3>
+            <div id="araOgunListesi"></div>
+            <button class="yemek-ekle-btn" data-ogun="ara">
+                + Yiyecek Ekle
+            </button>
+        </div>
+
+    </section>
+    
+    </main>
+
+</body>
+</html>
